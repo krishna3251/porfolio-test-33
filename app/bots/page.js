@@ -4,7 +4,6 @@ import { useState, useSyncExternalStore } from "react";
 import AtlasSectionHero from "@/components/AtlasSectionHero";
 import PortfolioImage from "@/components/PortfolioImage";
 import { portfolioImage } from "@/lib/portfolio-media";
-import { resetSurface, tiltSurface } from "@/lib/surface-depth";
 import r34Image from "@/lib/r34-image";
 import useSiteMedia from "@/hooks/useSiteMedia";
 
@@ -168,7 +167,7 @@ function selectBot(id) {
 function BotEntry({ bot, image }) {
   return (
     <article className="atlas-bot-card spatial-bot-card" id={bot.id} style={{ "--bot-light": botTones[bot.id] }}>
-      <div className="spatial-bot-world" onPointerMove={tiltSurface} onPointerLeave={resetSurface}>
+      <div className="spatial-bot-world">
         <div className="spatial-bot-assembly">
           <div className="spatial-bot-halo" aria-hidden="true" />
           <div className="spatial-bot-plinth" aria-hidden="true" />

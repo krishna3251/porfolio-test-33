@@ -236,7 +236,7 @@ export default function AudioPlayer() {
           transition: "transform 0.1s ease-out",
         }}
       >
-      <audio ref={audioRef} src={AUDIO_SRC} loop crossOrigin="anonymous" preload="metadata" />
+      <audio ref={audioRef} src={AUDIO_SRC} loop crossOrigin="anonymous" preload="none" />
 
       {/* Rotating Vinyl / Artwork Micro Badge */}
       <button

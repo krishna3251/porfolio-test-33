@@ -1,35 +1,26 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { usePathname } from "next/navigation";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function PageTransition({ children }) {
   const pathname = usePathname();
-  const root = useRef(null);
 
   useEffect(() => {
-    if (!root.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        !("IntersectionObserver" in window)) return;
-
-    const animations = [];
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
-        observer.unobserve(target);
-        if (!target.animate) return;
-        animations.push(target.animate([
-          { opacity: 0.68, transform: "translateY(16px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ], { duration: 520, easing: "cubic-bezier(.2,.75,.25,1)" }));
-      });
-    }, { threshold: 0.12 });
-    root.current.querySelectorAll("[data-atlas-reveal]").forEach((section) => observer.observe(section));
-    return () => {
-      observer.disconnect();
-      animations.forEach((animation) => animation.cancel());
-    };
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
   }, [pathname]);
 
-  return <MotionConfig reducedMotion="user"><div ref={root} id="route-content" tabIndex={-1} className="page-content">{children}</div></MotionConfig>;
+  return (
+    <MotionConfig reducedMotion="user">
+      <div id="route-content" className="page-content">
+        {children}
+      </div>
+    </MotionConfig>
+  );
 }

@@ -1,29 +1,52 @@
-"use client";
-
-import Image from "@/components/PortfolioImage";
-import useSiteMedia from "@/hooks/useSiteMedia";
-import { portfolioImage } from "@/lib/portfolio-media";
-
 const steps = [
-  ["Find the point", "Start with the audience, what they need and how the finished work should feel."],
-  ["Build a first version", "Sketch the layout or build a prototype to see what works in practice."],
-  ["Refine the details", "Improve the interaction, imagery, color and motion around the strongest idea."],
-  ["Test and ship", "Check the finished work, publish it and carry what I learned into the next project."],
+  [
+    "01",
+    "Find the point",
+    "Start with the player or user, what they need in three seconds, and how the finished piece should read.",
+  ],
+  [
+    "02",
+    "Build a first version",
+    "Prototype the real interaction or composition early so weak ideas fail fast.",
+  ],
+  [
+    "03",
+    "Refine the details",
+    "Tighten typography, silhouette lighting, motion curves, and edge cases around the strongest core.",
+  ],
+  [
+    "04",
+    "Test and ship",
+    "Verify performance and accessibility across desktop and phone, then publish.",
+  ],
 ];
 
 export default function HowIBuild() {
-  const { media } = useSiteMedia();
-  const settings = media.slots?.processBackground;
-  const background = portfolioImage(settings?.src, settings);
   return (
-    <section className="atlas-content-section atlas-container" id="process" aria-labelledby="process-title">
-      <div className="atlas-heading-row"><h2 id="process-title">How I <em>build.</em></h2></div>
-      <div className="atlas-process">
-        {background && <div className="atlas-process-backdrop" aria-hidden="true">
-          <Image {...background} fill alt="" sizes="100vw" quality={72} />
-          {settings.overlayOpacity > 0 && <span className="atlas-media-overlay" style={{ backgroundColor: settings.overlayColor, opacity: settings.overlayOpacity }} />}
-        </div>}
-        <ol>{steps.map(([title, copy]) => <li key={title} data-atlas-reveal><h3>{title}</h3><p>{copy}</p></li>)}</ol>
+    <section
+      className="cinema-section cinema-section--surface"
+      id="process"
+      aria-labelledby="process-title"
+    >
+      <div className="cinema-wrap">
+        <div className="cinema-section-head">
+          <div>
+            <p className="cinema-eyebrow">05 · Process</p>
+            <h2 id="process-title" className="cinema-h2">
+              How I build.
+            </h2>
+          </div>
+        </div>
+
+        <ol className="cinema-steps">
+          {steps.map(([num, title, copy]) => (
+            <li key={title} className="cinema-step">
+              <span className="cinema-step-num">{num}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

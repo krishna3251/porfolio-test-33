@@ -1,33 +1,82 @@
-"use client";
-
-import Image from "@/components/PortfolioImage";
 import Link from "next/link";
-import useSiteMedia from "@/hooks/useSiteMedia";
-import { portfolioImage } from "@/lib/portfolio-media";
 
 const services = [
-  ["AI systems", "Bots, AI chat and tools that automate everyday tasks.", "/bots", "serviceAI", "/images/bots/lexus.png"],
-  ["Web experiences", "Responsive web projects with custom interfaces and motion.", "/projects", "serviceWeb", "/hero_krishna.jpg"],
-  ["Visual direction", "Gaming thumbnails, digital art and visual composition.", "/thumbnails", "serviceVisual", "/images/genshin%20cinematic.png"],
+  {
+    title: "AI systems",
+    text: "Discord bots, livestream chat assistants, and Python automation built to run reliably every day.",
+    href: "/bots",
+    cta: "See Bot Lab",
+    tools: [
+      { name: "Python", color: "#3776AB" },
+      { name: "Discord", color: "#5865F2" },
+    ],
+  },
+  {
+    title: "Web experiences",
+    text: "Fast React and Next.js interfaces with disciplined scroll choreography and 3D WebGL scenes.",
+    href: "/projects",
+    cta: "View projects",
+    tools: [
+      { name: "Next.js", color: "#FFFFFF" },
+      { name: "GSAP", color: "#88CE02" },
+      { name: "Three.js", color: "#C6F19D" },
+    ],
+  },
+  {
+    title: "Visual direction",
+    text: "Gaming thumbnails, character compositions, and high-contrast key art built for instant read.",
+    href: "/thumbnails",
+    cta: "Browse archive",
+    tools: [
+      { name: "Photoshop", color: "#31A8FF" },
+      { name: "Blender", color: "#EA7600" },
+    ],
+  },
 ];
 
 export default function ServicesSection() {
-  const { media } = useSiteMedia();
   return (
-    <section className="atlas-content-section atlas-container" id="services" aria-labelledby="services-title">
-      <div className="atlas-heading-row"><h2 id="services-title">What I <em>build.</em></h2></div>
-      <div className="atlas-service-grid">
-        {services.map(([title, text, href, slot, fallback]) => {
-          const settings = media.slots?.[slot];
-          const image = portfolioImage(settings?.src || fallback, { opacity: 0.25, ...settings });
-          return <Link href={href} key={title} className="atlas-service-card" data-atlas-reveal>
-            {image && <span className="atlas-service-image" aria-hidden="true">
-              <Image {...image} fill alt="" sizes="(max-width:700px) 70vw, 35vw" quality={72} />
-              {settings?.overlayOpacity > 0 && <span className="atlas-media-overlay" style={{ background: settings.overlayColor, opacity: settings.overlayOpacity }} />}
-            </span>}
-            <div><h3>{title}</h3><p>{text}</p></div>
-          </Link>;
-        })}
+    <section
+      className="cinema-section"
+      id="services"
+      aria-labelledby="services-title"
+    >
+      <div className="cinema-wrap">
+        <div className="cinema-section-head">
+          <div>
+            <p className="cinema-eyebrow">03 · What I Build</p>
+            <h2 id="services-title" className="cinema-h2">
+              Three disciplines, shipped end to end.
+            </h2>
+          </div>
+        </div>
+
+        <div className="cinema-services-grid">
+          {services.map((item) => (
+            <Link key={item.title} href={item.href} className="cinema-service-card">
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+              <div className="cinema-tool-row">
+                {item.tools.map((tool) => (
+                  <span key={tool.name} className="cinema-tool-chip" translate="no">
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: "50%",
+                        background: tool.color,
+                      }}
+                    />
+                    {tool.name}
+                  </span>
+                ))}
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

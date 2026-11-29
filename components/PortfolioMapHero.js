@@ -19,11 +19,14 @@ export default function PortfolioMapHero({ featured, thumbnailCount, copy, slots
       </div>}
       <div className="atlas-hero-copy">
         {cutout && <div className="atlas-hero-cutout" aria-hidden="true"><Image {...cutout} fill alt="" sizes="26vw" quality={72} /></div>}
-        <div className="atlas-identity"><span className="atlas-location-dot" /> Krishna Soni <span>· Hyderabad, IN</span></div>
+        <div className="atlas-identity anime-hero-badge">
+          <span className="anime-diamond-star" aria-hidden="true" />
+          Krishna Soni <span>· Creative Dev &amp; Visual Artist</span>
+        </div>
         <h1 id="portfolio-title">Explore my<br /><em>creative world.</em></h1>
         <p>{copy.heroDescription || "I build AI tools and Discord bots, and design cinematic artwork for games."}</p>
         <div className="atlas-actions">
-          <Link className="atlas-button atlas-button-primary" href="#map">Explore the map</Link>
+          <Link className="atlas-button atlas-button-primary" href="#map">Explore 3D realm</Link>
           <Link className="atlas-button" href="#work">Selected work</Link>
         </div>
         {showcaseImage && featured && <Link className="atlas-hero-feature" href={getThumbnailViewerHref(featured.filename, featured.label)}>
@@ -31,7 +34,11 @@ export default function PortfolioMapHero({ featured, thumbnailCount, copy, slots
           <span><small>Featured artwork</small><strong>{featured.title}</strong></span>
           <span className="atlas-hero-feature-icon" aria-hidden="true" />
         </Link>}
-        <p className="atlas-hero-index"><strong>{thumbnailCount}</strong> artworks in the archive</p>
+        <div className="anime-hero-metrics" aria-label="Portfolio highlights">
+          <span><strong>{thumbnailCount}</strong> Artworks</span>
+          <span><strong>4</strong> AI Bots</span>
+          <span><strong>3D</strong> Interactive Realm</span>
+        </div>
       </div>
       <PortfolioMap portrait={portrait} aboutCopy={copy.heroEyebrow} />
     </section>

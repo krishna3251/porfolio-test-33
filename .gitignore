@@ -37,9 +37,13 @@ verification-*.png
 
 # vercel
 .vercel
+.taste-skill/
+.agents/
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 
 .vercel
+.taste-skill/
+.agents/

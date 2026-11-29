@@ -1,0 +1,797 @@
+/* ==========================================================================
+   CELESTIAL ANIME & 3D ARTWORK THEME
+   Inspired by Krishna's anime & gaming key art: deep astral indigo, twilight
+   violet, antique flute-gold, frost cyan, and sakura spark accents.
+   ========================================================================== */
+
+:root {
+  --accent-cyan: #67e8f9;
+  --accent-rose: #f4a7c8;
+  --anime-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="celestial"] {
+  --bg: #080714;
+  --surface: #110f24;
+  --surface-2: #191634;
+  --fg: #f3f0ff;
+  --muted: #a5a0c8;
+  --border: rgba(196, 181, 253, 0.19);
+  --accent: #f0c97a;
+  --accent-hot: #a78bfa;
+  --accent-cyan: #67e8f9;
+  --accent-rose: #f4a7c8;
+  --focus: #f0c97a;
+  --atlas-on-accent: #120d1e;
+  color-scheme: dark;
+}
+
+/* Subtle cosmic nebula ambient layers on celestial theme */
+:root[data-theme="celestial"] .atlas-home,
+:root[data-theme="celestial"] .atlas-destination-page {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-theme="celestial"] body.atlas-site {
+  background:
+    radial-gradient(ellipse 80% 55% at 14% 8%, rgba(167, 139, 250, 0.13), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 88% 18%, rgba(103, 232, 249, 0.09), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 52% 78%, rgba(240, 201, 122, 0.06), transparent 65%),
+    #080714;
+  background-attachment: fixed;
+}
+
+/* Ambient 2D anime atmosphere canvas */
+.anime-atmosphere-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Sticky glassmorphic navbar + scroll progress hairline */
+.atlas-site-header {
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+}
+
+:root[data-theme="celestial"] .atlas-site-header {
+  background: rgba(8, 7, 20, 0.78);
+  border-bottom-color: rgba(196, 181, 253, 0.18);
+  box-shadow: 0 12px 40px rgba(3, 2, 12, 0.55);
+}
+
+:root[data-theme="celestial"] .atlas-brand-mark {
+  border-color: rgba(240, 201, 122, 0.52);
+  background: radial-gradient(circle at 42% 38%, rgba(167, 139, 250, 0.35), rgba(17, 15, 36, 0.9) 75%);
+  box-shadow: 0 0 16px rgba(240, 201, 122, 0.2);
+}
+
+:root[data-theme="celestial"] .atlas-brand-mark i {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 2px;
+  border: 1px solid #f0c97a;
+  transform: rotate(45deg);
+  background: radial-gradient(circle, #67e8f9 15%, #a78bfa 60%, #f0c97a 100%);
+  box-shadow: 0 0 10px rgba(103, 232, 249, 0.5);
+}
+
+:root[data-theme="celestial"] .atlas-navigation a[aria-current="page"]::after {
+  background: linear-gradient(90deg, var(--accent), var(--accent-cyan), var(--accent-hot));
+  box-shadow: 0 0 10px rgba(240, 201, 122, 0.45);
+}
+
+.anime-nav-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--border) 45%, transparent);
+}
+
+.anime-nav-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--accent-hot), var(--accent-cyan, var(--accent)));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Elevated buttons with anime light-sweep hover */
+.atlas-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.atlas-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 20%, rgba(255, 255, 255, 0.2) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 520ms var(--anime-ease);
+  pointer-events: none;
+}
+
+.atlas-button:hover::after {
+  transform: translateX(120%);
+}
+
+:root[data-theme="celestial"] .atlas-button-primary {
+  background: linear-gradient(135deg, #f0c97a, #e2ac56);
+  border-color: #f6da9b;
+  color: #120d1e;
+  box-shadow: 0 6px 24px rgba(240, 201, 122, 0.24);
+}
+
+:root[data-theme="celestial"] .atlas-button-primary:hover {
+  background: linear-gradient(135deg, #f6d896, #eab967);
+  box-shadow: 0 10px 30px rgba(240, 201, 122, 0.36);
+}
+
+/* Hero editorial polish */
+.anime-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.38rem 0.78rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.anime-diamond-star {
+  display: inline-block;
+  width: 0.56rem;
+  height: 0.56rem;
+  background: var(--accent);
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
+  flex: 0 0 auto;
+}
+
+.anime-hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.1rem;
+  margin-top: 1.05rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  color: var(--muted);
+  font: 500 0.74rem / 1.4 var(--font-dm-mono), monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.anime-hero-metrics span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.anime-hero-metrics strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+:root[data-theme="celestial"] .atlas-hero h1 em,
+:root[data-theme="celestial"] .atlas-heading-row h2 em,
+:root[data-theme="celestial"] .atlas-about h2 em,
+:root[data-theme="celestial"] .atlas-contact h2 em,
+:root[data-theme="celestial"] .atlas-section-hero h1 em {
+  background: linear-gradient(120deg, #f0c97a 10%, #f4a7c8 55%, #67e8f9 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="celestial"] .atlas-hero-feature {
+  border-color: rgba(240, 201, 122, 0.34);
+  background: linear-gradient(135deg, rgba(25, 22, 52, 0.85), rgba(17, 15, 36, 0.9));
+  box-shadow: 0 10px 28px rgba(4, 3, 14, 0.45), inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* 3D Map Frame & Celestial Stage */
+:root[data-theme="celestial"] .atlas-map {
+  border-color: rgba(167, 139, 250, 0.34);
+  background: linear-gradient(160deg, #12102a, #0a0918);
+  color: #f3f0ff;
+  box-shadow:
+    0 24px 70px rgba(3, 2, 14, 0.72),
+    0 0 70px rgba(167, 139, 250, 0.14),
+    inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="celestial"] .atlas-map-header,
+:root[data-theme="celestial"] .atlas-map-destination {
+  background: linear-gradient(110deg, rgba(22, 19, 48, 0.95), rgba(14, 12, 32, 0.96));
+  border-color: rgba(196, 181, 253, 0.2);
+}
+
+:root[data-theme="celestial"] .atlas-map-header > span i {
+  background: #f0c97a;
+  box-shadow: 0 0 0 0.22rem rgba(240, 201, 122, 0.2);
+}
+
+:root[data-theme="celestial"] .atlas-map-tools button {
+  background: rgba(13, 11, 28, 0.9);
+  border-color: rgba(196, 181, 253, 0.28);
+  color: #f3f0ff;
+}
+
+:root[data-theme="celestial"] .atlas-map-tools button:hover {
+  background: rgba(167, 139, 250, 0.25);
+  border-color: #f0c97a;
+}
+
+:root[data-theme="celestial"] .atlas-map-stage {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(124, 58, 237, 0.26) 0%, rgba(30, 24, 68, 0.45) 45%, #070612 100%);
+  color: #e4defc;
+}
+
+:root[data-theme="celestial"] .atlas-map-stage::before {
+  background:
+    repeating-linear-gradient(0deg, rgba(167, 139, 250, 0.1) 0 1px, transparent 1px 2.3rem),
+    repeating-linear-gradient(90deg, rgba(103, 232, 249, 0.08) 0 1px, transparent 1px 2.3rem);
+}
+
+.anime-map-hud-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.5rem;
+  border: 1px solid rgba(240, 201, 122, 0.32);
+  border-radius: 999px;
+  background: rgba(240, 201, 122, 0.09);
+  color: #f0c97a;
+  font: 500 0.65rem / 1.2 var(--font-dm-mono), monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+:root:not([data-theme="celestial"]) .anime-map-hud-tag {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+:root[data-theme="celestial"] .atlas-map-compass {
+  color: #d8d0ff;
+}
+
+:root[data-theme="celestial"] .atlas-map-compass i {
+  background: linear-gradient(90deg, #f0c97a 50%, #7c6db3 51%);
+}
+
+:root[data-theme="celestial"] .atlas-map-pin span {
+  background: rgba(12, 10, 28, 0.94);
+  border-color: color-mix(in srgb, var(--pin) 48%, rgba(196, 181, 253, 0.3));
+  color: #f3f0ff;
+}
+
+:root[data-theme="celestial"] .atlas-map-pin:hover span,
+:root[data-theme="celestial"] .atlas-map-pin[aria-pressed="true"] span {
+  background: var(--pin);
+  border-color: var(--pin);
+  color: #100c1c;
+}
+
+:root[data-theme="celestial"] .atlas-map-help {
+  background: rgba(10, 9, 24, 0.85);
+  border: 1px solid rgba(196, 181, 253, 0.16);
+  color: #c2bae8;
+}
+
+:root[data-theme="celestial"] .atlas-map-preview {
+  border-color: color-mix(in srgb, var(--pin) 55%, rgba(196, 181, 253, 0.25));
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.28), #0d0b1d 80%);
+}
+
+:root[data-theme="celestial"] .atlas-map-destination p {
+  color: #b7b0da;
+}
+
+:root[data-theme="celestial"] .atlas-map-destination .atlas-button {
+  background: rgba(34, 29, 68, 0.9);
+  border-color: color-mix(in srgb, var(--pin) 55%, rgba(196, 181, 253, 0.3));
+  color: #f6f3ff;
+}
+
+/* ==========================================================================
+   3D ANIME TILT CARD & FILIGREE ORNAMENTS
+   ========================================================================== */
+
+.anime-tilt-shell {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  border-radius: var(--card-radius, 0.75rem);
+}
+
+.anime-tilt-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glare-opacity, 0);
+  background: radial-gradient(
+    420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    color-mix(in srgb, var(--accent) 20%, rgba(255, 255, 255, 0.16)),
+    color-mix(in srgb, var(--accent-cyan, #67e8f9) 8%, transparent) 42%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 260ms ease;
+}
+
+.anime-filigree-corners {
+  position: absolute;
+  inset: 7px;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms var(--anime-ease);
+}
+
+.anime-tilt-shell:hover .anime-filigree-corners,
+.anime-tilt-shell:focus-within .anime-filigree-corners {
+  opacity: 1;
+}
+
+.anime-filigree-corners i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: color-mix(in srgb, var(--accent) 72%, #fff);
+  border-style: solid;
+  border-width: 0;
+}
+
+.anime-filigree-corners i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+  border-top-left-radius: 3px;
+}
+
+.anime-filigree-corners i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+  border-top-right-radius: 3px;
+}
+
+.anime-filigree-corners i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+  border-bottom-left-radius: 3px;
+}
+
+.anime-filigree-corners i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+  border-bottom-right-radius: 3px;
+}
+
+/* Section heading accent ornament */
+.atlas-heading-row h2 {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+
+.anime-section-kicker {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+  color: var(--accent);
+  font: 500 0.72rem / 1.3 var(--font-dm-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Selected work cards */
+.anime-work-card {
+  position: relative;
+  height: 100%;
+}
+
+.anime-work-index-badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 2;
+  padding: 0.24rem 0.48rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.35rem;
+  background: rgba(9, 8, 22, 0.74);
+  backdrop-filter: blur(8px);
+  color: var(--accent);
+  font: 500 0.68rem / 1.2 var(--font-dm-mono), monospace;
+  letter-spacing: 0.06em;
+}
+
+.anime-work-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.anime-work-meta-row > span {
+  color: var(--accent);
+  font: 500 0.74rem / 1.35 var(--font-dm-mono), monospace;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.anime-work-arrow {
+  color: var(--muted);
+  font-size: 0.85rem;
+  transition: transform 240ms var(--anime-ease), color 200ms ease;
+}
+
+.atlas-work-link:hover .anime-work-arrow {
+  color: var(--accent);
+  transform: translate(3px, -3px);
+}
+
+:root[data-theme="celestial"] .atlas-work-card:hover,
+:root[data-theme="celestial"] .atlas-service-card:hover,
+:root[data-theme="celestial"] .atlas-project-card:hover {
+  border-color: rgba(240, 201, 122, 0.52);
+  box-shadow: 0 18px 42px rgba(4, 3, 14, 0.65), 0 0 28px rgba(167, 139, 250, 0.16);
+}
+
+/* Services cards */
+.anime-service-num {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  color: var(--accent);
+  font: 500 0.72rem / 1.2 var(--font-dm-mono), monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="celestial"] .atlas-service-card::after {
+  background: linear-gradient(0deg, rgba(17, 15, 36, 0.94) 12%, rgba(17, 15, 36, 0.55) 60%, transparent 100%);
+}
+
+/* About section portrait aura & studio facts */
+.anime-about-portrait-wrap {
+  position: relative;
+  height: 100%;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent-hot) 18%, transparent), transparent 70%);
+}
+
+.anime-about-portrait-card {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 26rem;
+  align-self: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+  border-radius: calc(var(--card-radius, 0.75rem) - 2px);
+  box-shadow: 0 18px 48px rgba(4, 3, 14, 0.6);
+}
+
+.anime-about-portrait-card .atlas-about-media {
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 4 / 5;
+}
+
+.anime-about-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.anime-about-facts div {
+  min-width: 0;
+}
+
+.anime-about-facts span {
+  display: block;
+  color: var(--muted);
+  font: 500 0.68rem / 1.3 var(--font-dm-mono), monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.anime-about-facts strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--fg);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+@media (max-width: 660px) {
+  .anime-about-portrait-card,
+  .anime-about-portrait-card .atlas-about-media {
+    min-height: 16rem;
+    max-height: 21rem;
+  }
+  .anime-about-facts {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
+/* Skills marquee ribbon */
+.anime-marquee-strip {
+  position: relative;
+  overflow: hidden;
+  margin-top: 1.25rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.anime-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  animation: anime-marquee-scroll 34s linear infinite;
+}
+
+.anime-marquee-strip:hover .anime-marquee-track {
+  animation-play-state: paused;
+}
+
+.anime-marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font: 500 0.74rem / 1.2 var(--font-dm-mono), monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.anime-marquee-track i {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--accent);
+  clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+}
+
+@keyframes anime-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+:root[data-theme="celestial"] .atlas-skill-group li:hover {
+  border-color: rgba(240, 201, 122, 0.55);
+  color: #f3f0ff;
+  background: rgba(240, 201, 122, 0.1);
+}
+
+/* Process constellation steps */
+:root[data-theme="celestial"] .atlas-process {
+  background: linear-gradient(145deg, rgba(17, 15, 36, 0.92), rgba(12, 10, 28, 0.95));
+  border-color: rgba(196, 181, 253, 0.22);
+}
+
+.anime-process-step-card {
+  padding: 1.05rem;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: calc(var(--card-radius, 0.75rem) - 2px);
+  background: color-mix(in srgb, var(--surface-2) 62%, transparent);
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.anime-process-step-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.atlas-process li.anime-process-step-card {
+  border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  padding-top: 1.05rem;
+}
+
+/* Celestial upgrades for subpages & spatial rooms */
+:root[data-theme="celestial"] .atlas-section-hero {
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(103, 232, 249, 0.14), transparent 55%),
+    linear-gradient(128deg, rgba(22, 19, 48, 0.95) 18%, rgba(10, 9, 24, 0.96));
+  border-color: rgba(196, 181, 253, 0.24);
+}
+
+:root[data-theme="celestial"] .spatial-gallery-room {
+  background:
+    radial-gradient(ellipse at 52% 38%, rgba(139, 92, 246, 0.32) 0, rgba(31, 25, 68, 0.55) 38%, transparent 76%),
+    radial-gradient(ellipse at 92% 14%, rgba(103, 232, 249, 0.2), transparent 44%),
+    linear-gradient(160deg, #100e24, #080715 58%, #0d1226);
+}
+
+:root[data-theme="celestial"] .spatial-gallery-floor {
+  background:
+    repeating-linear-gradient(90deg, rgba(167, 139, 250, 0.2) 0 1px, transparent 1px 4rem),
+    repeating-linear-gradient(0deg, rgba(103, 232, 249, 0.16) 0 1px, transparent 1px 3rem),
+    radial-gradient(ellipse at top, rgba(240, 201, 122, 0.22), transparent 66%);
+}
+
+:root[data-theme="celestial"] .spatial-gallery-frame[data-position="front"] .spatial-gallery-picture {
+  border-color: rgba(240, 201, 122, 0.78);
+  box-shadow: 0 0.35rem 0 #2b244e, 0 1.65rem 3.35rem rgba(4, 3, 16, 0.8), 0 0 2.4rem rgba(167, 139, 250, 0.28);
+}
+
+:root[data-theme="celestial"] .spatial-bot-world {
+  background:
+    radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--bot-light) 26%, #181336), transparent 68%),
+    linear-gradient(140deg, #14102b, #080716);
+}
+
+.spatial-bot-halo {
+  animation: anime-halo-spin 26s linear infinite;
+}
+
+@keyframes anime-halo-spin {
+  from { transform: translate3d(-50%, -50%, -44px) rotate(0deg); }
+  to { transform: translate3d(-50%, -50%, -44px) rotate(360deg); }
+}
+
+:root[data-theme="celestial"] .atlas-contact {
+  border-top-color: rgba(196, 181, 253, 0.22);
+  background:
+    radial-gradient(ellipse 65% 75% at 50% 0%, rgba(167, 139, 250, 0.16), transparent 72%),
+    linear-gradient(180deg, rgba(17, 15, 36, 0.94), #080714);
+}
+
+.anime-contact-arc {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(76%, 56rem);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-cyan, var(--accent-hot)), transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
+  pointer-events: none;
+}
+
+.atlas-contact-bottom {
+  padding-right: clamp(4.75rem, 8vw, 5.5rem);
+}
+
+/* Interactive 3D work wheel dark/theme-coherent polish */
+.atlas-work-index .works-wheel-section {
+  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--accent-hot) 20%, transparent), color-mix(in srgb, var(--bg) 96%, #000) 68%) !important;
+  border-color: var(--border) !important;
+  border-radius: calc(var(--card-radius, 0.75rem) - 2px);
+  min-height: 540px;
+  margin: 1rem 0 0.5rem;
+}
+
+.atlas-work-index .works-wheel-face {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--border)) !important;
+  background: var(--surface) !important;
+}
+
+.atlas-work-index .works-wheel-label {
+  color: var(--accent) !important;
+  opacity: 0.9;
+}
+
+.atlas-work-index .works-wheel-active {
+  color: var(--fg) !important;
+  z-index: 6;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+}
+
+.atlas-work-index .works-wheel-index {
+  z-index: 6;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+}
+
+.atlas-work-index .works-wheel-index button {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted) !important;
+}
+
+.atlas-work-index .works-wheel-index button span {
+  color: var(--accent) !important;
+  opacity: 0.75;
+}
+
+.atlas-work-index .works-wheel-index button:hover,
+.atlas-work-index .works-wheel-index button.active,
+.atlas-work-index .works-wheel-index button[aria-current="true"] {
+  color: var(--accent) !important;
+}
+
+.atlas-work-index .work-wheel-controls {
+  z-index: 7;
+  left: 1.25rem;
+  bottom: 1.25rem;
+}
+
+.atlas-work-index .work-wheel-controls button {
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--fg);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.atlas-work-index .work-wheel-controls button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}
+
+@media (max-width: 900px) {
+  .atlas-work-index .works-wheel-active {
+    top: auto;
+    bottom: 5.25rem;
+    left: 1.25rem;
+    transform: none;
+    max-width: 72%;
+  }
+}
+
+:root[data-theme="celestial"] .site-audio .audio-launcher {
+  background: rgba(17, 15, 36, 0.92);
+  color: #f0c97a;
+  border-color: rgba(240, 201, 122, 0.42);
+}
+
+:root[data-theme="celestial"] .site-audio .audio-launcher[aria-expanded="true"] {
+  background: #221d47;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .anime-atmosphere-canvas,
+  .anime-button::after,
+  .anime-filigree-corners,
+  .anime-tilt-glare {
+    display: none;
+  }
+  .anime-marquee-track,
+  .spatial-bot-halo {
+    animation: none;
+  }
+  .anime-work-arrow {
+    transition: none;
+  }
+}
