@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "design": {
     "theme": "celestial",
     "paper": "#eeeadf",
@@ -1532,6 +1532,186 @@
       "title": "Golden Hour Doves Beneath Krishna",
       "subtitle": "",
       "createdAt": "2026-10-16T19:01:36.108Z"
+    },
+    {
+      "id": "upload-63afa72c-45ff-4e01-bdbf-752d9ee6a119",
+      "filename": "thumbnail-2eaf5584-e2c8-43c2-9f17-8ccbc4638024-lavender-lily-garden-krishna-anime-portrai.png",
+      "src": "/uploads/thumbnail-2eaf5584-e2c8-43c2-9f17-8ccbc4638024-lavender-lily-garden-krishna-anime-portrai.png",
+      "category": "WUWA",
+      "title": "Lavender Lily Garden  Krishna Anime Portrait",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.947Z"
+    },
+    {
+      "id": "upload-927e9a92-1921-4ba1-8904-b398c2e12a89",
+      "filename": "thumbnail-b09466cb-b143-4531-8299-5c2f50c13fd4-a581f001-1243-40b9-bc77-283ed9fc1e27.webp",
+      "src": "/uploads/thumbnail-b09466cb-b143-4531-8299-5c2f50c13fd4-a581f001-1243-40b9-bc77-283ed9fc1e27.webp",
+      "category": "GENSHIN",
+      "title": "A581f001 1243 40b9 Bc77 283ed9fc1e27",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-a289a6d6-f96e-420e-bb5b-2e2a09cd2f80",
+      "filename": "thumbnail-63f7e072-93b2-4064-b76f-4895824ea2eb-d6e188ca-9b53-4fde-a6c2-53e6df2c43de.webp",
+      "src": "/uploads/thumbnail-63f7e072-93b2-4064-b76f-4895824ea2eb-d6e188ca-9b53-4fde-a6c2-53e6df2c43de.webp",
+      "category": "GENSHIN",
+      "title": "D6e188ca 9b53 4fde A6c2 53e6df2c43de",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-44884b8f-3e5d-4a32-9742-9bed44e6e1e2",
+      "filename": "thumbnail-fda1e2be-488a-4ac3-b460-bf289372598a-edf935b5-c2cc-45e1-a554-90538d692e24.png",
+      "src": "/uploads/thumbnail-fda1e2be-488a-4ac3-b460-bf289372598a-edf935b5-c2cc-45e1-a554-90538d692e24.png",
+      "category": "GENSHIN",
+      "title": "Edf935b5 C2cc 45e1 A554 90538d692e24",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-4e8c03d3-d60e-4f77-ae54-0ab97f74e2f9",
+      "filename": "thumbnail-845fe3e1-1614-483d-a0eb-a94faf7c32d3-golden-krishna-in-the-bamboo-forest.png",
+      "src": "/uploads/thumbnail-845fe3e1-1614-483d-a0eb-a94faf7c32d3-golden-krishna-in-the-bamboo-forest.png",
+      "category": "GENSHIN",
+      "title": "Golden Krishna In The Bamboo Forest",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-4cfb3493-6898-4eda-bae7-78fb72054300",
+      "filename": "thumbnail-15d7932b-2255-47a1-b0b7-3564ab6b0097-golden-light-of-krishna.png",
+      "src": "/uploads/thumbnail-15d7932b-2255-47a1-b0b7-3564ab6b0097-golden-light-of-krishna.png",
+      "category": "GENSHIN",
+      "title": "Golden Light Of Krishna",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-59a8a58a-6891-4e8f-8229-24247eea3412",
+      "filename": "thumbnail-aea69761-9248-497b-814d-d3479fc38b2a-krishna-genshin-vogue-editorial.png",
+      "src": "/uploads/thumbnail-aea69761-9248-497b-814d-d3479fc38b2a-krishna-genshin-vogue-editorial.png",
+      "category": "GENSHIN",
+      "title": "Krishna  Genshin Vogue Editorial",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-2cd72486-dbab-47b4-a359-c180df096b8f",
+      "filename": "thumbnail-96e7f6a7-c65e-4f8b-bbf0-5c66ca5db045-icy-chess-queen-and-the-reaching-knight.png",
+      "src": "/uploads/thumbnail-96e7f6a7-c65e-4f8b-bbf0-5c66ca5db045-icy-chess-queen-and-the-reaching-knight.png",
+      "category": "GENSHIN",
+      "title": "Icy Chess Queen And The Reaching Knight",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-2b9f523f-91c2-4ea2-8258-39c7cc690559",
+      "filename": "thumbnail-6eb8f47a-e407-4a7f-a143-6a82a1418a80-24c5502d-3747-4de1-b83a-3cb7f034d186.png",
+      "src": "/uploads/thumbnail-6eb8f47a-e407-4a7f-a143-6a82a1418a80-24c5502d-3747-4de1-b83a-3cb7f034d186.png",
+      "category": "HSR",
+      "title": "24c5502d 3747 4de1 B83a 3cb7f034d186",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-abb54931-bd35-4252-823b-76cb94522f80",
+      "filename": "thumbnail-09351aac-64c1-4a64-a90e-9e265d2dd7ba-15333546-b883-49ed-9d0b-3a162bd3da1c.png",
+      "src": "/uploads/thumbnail-09351aac-64c1-4a64-a90e-9e265d2dd7ba-15333546-b883-49ed-9d0b-3a162bd3da1c.png",
+      "category": "HSR",
+      "title": "15333546 B883 49ed 9d0b 3a162bd3da1c",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-6ccc594e-e8c6-4d85-86a4-7e4836f3234e",
+      "filename": "thumbnail-b704d976-950f-47e6-9a02-0f1290987cdc-c1800346-5167-4a1f-bd46-0fe7ff89175d.webp",
+      "src": "/uploads/thumbnail-b704d976-950f-47e6-9a02-0f1290987cdc-c1800346-5167-4a1f-bd46-0fe7ff89175d.webp",
+      "category": "HSR",
+      "title": "C1800346 5167 4a1f Bd46 0fe7ff89175d",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-20785a2d-79f5-4f11-90f3-cd66a7d93be7",
+      "filename": "thumbnail-f41b2a47-4cf6-4d48-ad88-2c4268a4dbca-d7ebae24-0a35-4d6b-bada-28a0b567606f.png",
+      "src": "/uploads/thumbnail-f41b2a47-4cf6-4d48-ad88-2c4268a4dbca-d7ebae24-0a35-4d6b-bada-28a0b567606f.png",
+      "category": "HSR",
+      "title": "D7ebae24 0a35 4d6b Bada 28a0b567606f",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-21ec1cbd-6607-4271-8e3c-a532d82bdcc8",
+      "filename": "thumbnail-c3476130-85e1-438d-8ac3-87858d5fa5e7-fb98a2a0-0d91-4636-9c25-08f66cc09fdf.png",
+      "src": "/uploads/thumbnail-c3476130-85e1-438d-8ac3-87858d5fa5e7-fb98a2a0-0d91-4636-9c25-08f66cc09fdf.png",
+      "category": "HSR",
+      "title": "Fb98a2a0 0d91 4636 9c25 08f66cc09fdf",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-03d5a28f-1da4-4e8e-8294-283afaca3fe7",
+      "filename": "thumbnail-0447c6c2-5436-4de8-9bbd-a00f1f690326-file-00000000f38481faa281c0c22a6ef981.png",
+      "src": "/uploads/thumbnail-0447c6c2-5436-4de8-9bbd-a00f1f690326-file-00000000f38481faa281c0c22a6ef981.png",
+      "category": "HSR",
+      "title": "File 00000000f38481faa281c0c22a6ef981",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-076cd966-0455-4ff6-9d96-b6b3a50fde5a",
+      "filename": "thumbnail-dacf2d37-5567-416e-ba62-77a40dc192ca-file-0000000069cc8211bd384f2d92b5d6a1.webp",
+      "src": "/uploads/thumbnail-dacf2d37-5567-416e-ba62-77a40dc192ca-file-0000000069cc8211bd384f2d92b5d6a1.webp",
+      "category": "HSR",
+      "title": "File 0000000069cc8211bd384f2d92b5d6a1",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-8b2e8010-371a-42b1-9614-936982abccef",
+      "filename": "thumbnail-a72fb82e-1458-458e-ac81-79e6726150e1-content.png",
+      "src": "/uploads/thumbnail-a72fb82e-1458-458e-ac81-79e6726150e1-content.png",
+      "category": "WUWA",
+      "title": "Content",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-3c09aa0c-cc9a-46d0-a32c-09e7bbd6dbe2",
+      "filename": "thumbnail-a8802dbd-aa44-44f0-b7d0-b7b59e69fad9-ca144dbe-96e3-45a7-8cc6-3c11511ea57f.webp",
+      "src": "/uploads/thumbnail-a8802dbd-aa44-44f0-b7d0-b7b59e69fad9-ca144dbe-96e3-45a7-8cc6-3c11511ea57f.webp",
+      "category": "WUWA",
+      "title": "Ca144dbe 96e3 45a7 8cc6 3c11511ea57f",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-1de6d095-1eec-493e-89e6-8a33d79d14c5",
+      "filename": "thumbnail-81900aa9-99e5-4de9-9d8a-1d7991d80ae5-golden-cafe-with-krishna-sign.png",
+      "src": "/uploads/thumbnail-81900aa9-99e5-4de9-9d8a-1d7991d80ae5-golden-cafe-with-krishna-sign.png",
+      "category": "GENSHIN",
+      "title": "Golden Cafe With Krishna Sign",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-9f05c446-584d-4857-9006-7b6e6387233a",
+      "filename": "thumbnail-e34ccf9c-1738-4ff1-ae7e-266795725cf6-592bb188-2db4-44bd-a456-7de5fdeae96c.webp",
+      "src": "/uploads/thumbnail-e34ccf9c-1738-4ff1-ae7e-266795725cf6-592bb188-2db4-44bd-a456-7de5fdeae96c.webp",
+      "category": "GENSHIN",
+      "title": "592bb188 2db4 44bd A456 7de5fdeae96c",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
+    },
+    {
+      "id": "upload-dca70e6f-600d-4799-b209-c95661e1d8f5",
+      "filename": "thumbnail-7a01e5cc-421b-49c8-8be2-3644b86a6e80-a9042665-ae41-40f8-8496-7d4f135a2294.webp",
+      "src": "/uploads/thumbnail-7a01e5cc-421b-49c8-8be2-3644b86a6e80-a9042665-ae41-40f8-8496-7d4f135a2294.webp",
+      "category": "GENSHIN",
+      "title": "A9042665 Ae41 40f8 8496 7d4f135a2294",
+      "subtitle": "",
+      "createdAt": "2026-11-29T17:21:05.948Z"
     }
   ]
 }
