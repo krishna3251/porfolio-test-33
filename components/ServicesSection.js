@@ -49,6 +49,9 @@ export default function ServicesSection() {
               Three disciplines, shipped end to end.
             </h2>
           </div>
+          <a href="https://krishna-gaming-thumbnails.chalkystar4096.chatgpt.site" className="cinema-btn">
+            Request a thumbnail
+          </a>
         </div>
 
         <div className="cinema-services-grid">
