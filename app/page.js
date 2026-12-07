@@ -10,7 +10,7 @@ export default function Home() {
     <div className="cinema-home">
       <main id="main-content" tabIndex={-1}>
         <CinemaHero slots={siteMedia.slots} copy={siteMedia.copy} />
-        <SelectedWork />
+        <SelectedWork initialSlots={siteMedia.slots} />
         <ServicesSection />
         <AboutSection />
       </main>

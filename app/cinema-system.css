@@ -660,96 +660,30 @@ button {
   margin-bottom: clamp(28px, 4vw, 44px);
 }
 
-.cinema-work-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.cinema-work-card {
-  grid-column: span 6;
-  border-radius: var(--r-md);
-  background: var(--p-surface);
-  border: 1px solid var(--p-border);
-  overflow: hidden;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.cinema-work-card:nth-child(1),
-.cinema-work-card:nth-child(4) {
-  grid-column: span 7;
-}
-
-.cinema-work-card:nth-child(2),
-.cinema-work-card:nth-child(3) {
-  grid-column: span 5;
-}
-
-.cinema-work-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--p-border-strong);
-}
-
-.cinema-work-link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.cinema-work-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: #0a140b;
-}
-
-.cinema-work-media img {
-  object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.cinema-work-card:hover .cinema-work-media img {
-  transform: scale(1.03);
-}
-
-.cinema-work-body {
-  padding: 20px 22px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.cinema-work-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--p-accent);
-}
-
-.cinema-work-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-
-.cinema-work-desc {
-  font-size: 14px;
-  color: var(--p-muted);
-  margin: 0;
-}
-
-@media (max-width: 900px) {
-  .cinema-work-card,
-  .cinema-work-card:nth-child(1),
-  .cinema-work-card:nth-child(2),
-  .cinema-work-card:nth-child(3),
-  .cinema-work-card:nth-child(4) {
-    grid-column: span 12;
-  }
+/* Keep large artwork legible and software entries easy to scan. */
+.work-selection .cinema-section-head { align-items: baseline; }
+.work-index-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .3em; }
+.work-index-link:hover { color: var(--p-accent); }
+.work-art-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.1rem clamp(1.5rem, 3vw, 3rem); }
+.work-art { display: grid; grid-template-columns: 43% 1fr; gap: 1rem; align-items: center; min-width: 0; }
+.work-art:first-child { display: block; grid-row: span 3; }
+.work-image, .work-bot-image { position: relative; overflow: hidden; background: var(--p-surface); border-radius: 4px; }
+.work-image { aspect-ratio: 16/9; }
+.work-art:first-child .work-label { padding-top: 1rem; }
+.work-label span { color: var(--p-muted); font-size: .9rem; }
+.work-label h3 { margin: .2rem 0; font: 600 clamp(1.12rem, 1.65vw, 1.6rem)/1.15 var(--font-display); letter-spacing: -.035em; }
+.work-art:first-child h3 { font-size: clamp(1.65rem, 3vw, 2.8rem); }
+.work-label p { margin: .4rem 0 0; color: var(--p-muted); line-height: 1.45; }
+.work-art:hover h3, .work-bot:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.work-bots-heading { margin-top: clamp(2.6rem, 6vw, 5.5rem); }
+.work-bots { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.work-bot { display: flex; align-items: center; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--p-border); }
+.work-bot-image { flex: 0 0 clamp(4rem, 6vw, 5.25rem); aspect-ratio: 1; }
+@media (max-width: 800px) {
+  .work-art-grid, .work-bots { grid-template-columns: 1fr; }
+  .work-art:first-child { grid-row: auto; margin-bottom: .5rem; }
+  .work-art { grid-template-columns: minmax(100px, 35%) 1fr; }
+  .work-bots { gap: 1rem; }
 }
 
 /* ==========================================================================
@@ -1849,11 +1783,6 @@ button {
 }
 .reveal-work-link:hover { background: #263c49; }
 .reveal-hero :focus-visible { outline: 3px solid white; box-shadow: 0 0 0 6px #102332; }
-.cinema-work-card { background: transparent; border: 0; border-radius: 0; }
-.cinema-work-media { aspect-ratio: 16/9; background: var(--p-surface); border-radius: 4px; }
-.cinema-work-body { padding: .85rem 0 1.5rem; }
-.cinema-work-title { font-weight: 550; }
-.cinema-work-desc { font-size: 1rem; }
 .portfolio-index {
   display: grid;
   grid-template-columns: 1fr 1.5fr;

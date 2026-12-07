@@ -6,107 +6,60 @@ import useSiteMedia from "@/hooks/useSiteMedia";
 import { portfolioImage } from "@/lib/portfolio-media";
 import { getThumbnailViewerHref } from "@/lib/thumbnails";
 
-const work = [
-  [
-    "Visual design",
-    "Whale Above Teyvat",
-    "A lone traveler beneath a celestial whale.",
-    getThumbnailViewerHref("genshin cinematic.png", "GENSHIN"),
-    "selectedGenshin",
-    "/images/genshin%20cinematic.png",
-  ],
-  [
-    "Software / AI",
-    "Rukiya",
-    "A live chat assistant bridging YouTube livestreams and Discord.",
-    "/projects#rukiya",
-    "selectedRukiya",
-    "/images/bots/rukiya.png",
-  ],
-  [
-    "Visual design",
-    "Skirk",
-    "A character thumbnail for Genshin Impact.",
-    getThumbnailViewerHref("genshin skirk.png", "GENSHIN"),
-    "selectedSkirk",
-    "/images/genshin%20skirk.png",
-  ],
-  [
-    "Visual design",
-    "Wuthering Waves",
-    "A character study set against a neon city.",
-    getThumbnailViewerHref("wuwa cyberpunk 1.png", "WUWA"),
-    "selectedWuwa",
-    "/images/wuwa%20cyberpunk%201.png",
-  ],
-  [
-    "Discord automation",
-    "Lxeus",
-    "Moderation and AI chat workflows for active Discord communities.",
-    "/projects#lxeus",
-    "selectedLxeus",
-    "/images/bots/lexus.png",
-  ],
-  [
-    "Visual design",
-    "Valorant",
-    "A Chamber thumbnail for Valorant.",
-    getThumbnailViewerHref("valorant chamber velo.png", "VALORANT"),
-    "selectedValorant",
-    "/images/valorant%20chamber%20velo.png",
-  ],
+const goldenHourFile = "thumbnail-28076ac9-0ec4-4e9b-8285-bbd9f87b7614-golden-hour-doves-beneath-krishna.png";
+
+const artworks = [
+  { title: "Whale Above Teyvat", game: "Genshin Impact", slot: "selectedGenshin", src: "/images/genshin%20cinematic.png", href: getThumbnailViewerHref("genshin cinematic.png", "GENSHIN") },
+  { title: "Skirk for Royal S Gaming", game: "Genshin Impact", slot: "selectedSkirk", src: "/images/genshin%20skirk.png", href: getThumbnailViewerHref("genshin skirk.png", "GENSHIN") },
+  { title: "Golden Hour", game: "Wuthering Waves", slot: "selectedWuwa", src: `/uploads/${goldenHourFile}`, href: getThumbnailViewerHref(goldenHourFile, "WUWA") },
+  { title: "Chamber for ERYX", game: "Valorant", slot: "selectedValorant", src: "/images/valorant%20chamber%20velo.png", href: getThumbnailViewerHref("valorant chamber velo.png", "VALORANT") },
 ];
 
-export default function SelectedWork() {
-  const { media } = useSiteMedia();
-  const slots = media.slots || {};
+const bots = [
+  { title: "Rukiya", description: "Answers viewers in YouTube live chat and Discord.", slot: "selectedRukiya", src: "/images/bots/rukiya.png", href: "/projects#rukiya" },
+  { title: "Lxeus", description: "Moderates Discord chat and asks before changing server settings.", slot: "selectedLxeus", src: "/images/bots/lexus.png", href: "/projects#lxeus" },
+];
 
+function WorkImage({ item, slots, sizes }) {
+  const settings = slots[item.slot];
+  const image = portfolioImage(settings?.src || item.src, settings);
+  return image && <Image {...image} fill alt="" sizes={sizes} quality={75} />;
+}
+
+export default function SelectedWork({ initialSlots }) {
+  const { media } = useSiteMedia({ slots: initialSlots });
+  const slots = { ...initialSlots, ...media.slots };
   return (
-    <section
-      className="cinema-section"
-      id="work"
-      aria-labelledby="selected-title"
-    >
-      <div className="cinema-wrap">
-        <div className="cinema-section-head">
-          <div>
-            <h2 id="selected-title" className="cinema-h2">
-              Selected work
-            </h2>
-          </div>
-          <Link href="/thumbnails" className="cinema-btn">
-            All thumbnails
+    <section id="work" className="cinema-section cinema-wrap work-selection" aria-label="Selected work">
+      <div className="cinema-section-head">
+        <h2 className="cinema-h2">Selected thumbnails</h2>
+        <Link className="work-index-link" href="/thumbnails">All thumbnails</Link>
+      </div>
+      <div className="work-art-grid">
+        {artworks.map((item, index) => (
+          <Link key={item.slot} className="work-art" href={item.href}>
+            <div className="work-image">
+              <WorkImage item={item} slots={slots} sizes={index === 0 ? "(max-width: 800px) 100vw, 58vw" : "(max-width: 800px) 36vw, 16vw"} />
+            </div>
+            <div className="work-label">
+              <span>{item.game}</span>
+              <h3>{item.title}</h3>
+              {index === 0 && <p>A single figure on the ridge gives the whale its scale.</p>}
+            </div>
           </Link>
-        </div>
-
-        <div className="cinema-work-grid">
-          {work.map(([category, title, description, href, slot, fallback]) => {
-            const settings = slots[slot];
-            const image = portfolioImage(settings?.src || fallback, settings);
-            return (
-              <article key={title} className="cinema-work-card">
-                <Link href={href} className="cinema-work-link">
-                  <div className="cinema-work-media">
-                    {image && (
-                      <Image
-                        {...image}
-                        fill
-                        alt=""
-                        sizes="(max-width:900px) 100vw, 55vw"
-                        quality={75}
-                      />
-                    )}
-                  </div>
-                  <div className="cinema-work-body">
-                    <span className="cinema-work-tag">{category}</span>
-                    <h3 className="cinema-work-title">{title}</h3>
-                    <p className="cinema-work-desc">{description}</p>
-                  </div>
-                </Link>
-              </article>
-            );
-          })}
-        </div>
+        ))}
+      </div>
+      <div className="cinema-section-head work-bots-heading">
+        <h2 className="cinema-h2">Bots I build</h2>
+        <Link className="work-index-link" href="/bots">Bot lab</Link>
+      </div>
+      <div className="work-bots">
+        {bots.map(item => (
+          <Link key={item.slot} className="work-bot" href={item.href}>
+            <div className="work-bot-image"><WorkImage item={item} slots={slots} sizes="84px" /></div>
+            <div className="work-label"><h3>{item.title}</h3><p>{item.description}</p></div>
+          </Link>
+        ))}
       </div>
     </section>
   );

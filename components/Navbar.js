@@ -11,11 +11,11 @@ import KMonogram from "@/components/KMonogram";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const navItems = [
-  ["/#work", "Work", "01"],
-  ["/thumbnails", "Thumbnails", "02"],
-  ["/projects", "Projects", "03"],
-  ["/bots", "Bot Lab", "04"],
-  ["/#about", "About", "05"],
+  ["/#work", "Work"],
+  ["/thumbnails", "Thumbnails"],
+  ["/projects", "Projects"],
+  ["/bots", "Bot Lab"],
+  ["/#about", "About"],
 ];
 
 export default function Navbar() {
@@ -110,7 +110,7 @@ export default function Navbar() {
           className="cinema-mobile-drawer"
           aria-label="Mobile navigation"
         >
-          {navItems.map(([href, label, idx]) => (
+          {navItems.map(([href, label]) => (
             <Link
               key={href}
               href={href}
@@ -118,7 +118,6 @@ export default function Navbar() {
               onClick={() => setMenuPath(null)}
             >
               <span>{label}</span>
-              <small>{idx}</small>
             </Link>
           ))}
           <Link
