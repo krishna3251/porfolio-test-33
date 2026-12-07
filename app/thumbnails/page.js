@@ -14,8 +14,8 @@ export default function ThumbnailsPage() {
   const total = groups.reduce((count, group) => count + group.thumbnails.length, 0);
   return (
     <main id="main-content" tabIndex={-1} className="atlas-container atlas-destination-page">
-      <AtlasSectionHero section="Thumbnails" title="Visual" accent="archive."
-        description={`${total} gaming thumbnails, key art and visual experiments. Pick a game or open any frame in the cinematic viewer.`} />
+      <AtlasSectionHero section="Thumbnails" title="Gaming" accent="thumbnails"
+        description={`${total} pieces. Filter by game or open an image for a closer look.`} />
       <WorkArchive groups={groups} />
     </main>
   );

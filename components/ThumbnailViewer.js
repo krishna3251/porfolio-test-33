@@ -106,7 +106,7 @@ export default function ThumbnailViewer({ item, archiveHref, previous, next, fir
   const position = (index + 1) / total;
 
   return (
-    <main className="cinema-viewer" aria-label="Thumbnail viewer" style={{
+    <main id="main-content" tabIndex={-1} className="cinema-viewer" aria-label="Thumbnail viewer" style={{
       "--viewer-light": item.swatches[1]?.hex || "#e69b7e",
       "--viewer-fill": item.swatches[2]?.hex || "#857ca7",
     }}>

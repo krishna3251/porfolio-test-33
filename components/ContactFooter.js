@@ -11,15 +11,14 @@ export default function ContactFooter() {
       aria-labelledby="contact-title"
     >
       <div className="cinema-wrap">
-        <p className="cinema-eyebrow">06 · Contact</p>
+        <p className="cinema-eyebrow">Contact</p>
         <h2 id="contact-title" className="cinema-close-word">
           Let’s <em>talk.</em>
         </h2>
 
         <div className="cinema-close-row">
           <p className="cinema-lead">
-            Have an AI tool, web interface, or key art project in mind? Send a
-            note and we’ll scope it clearly.
+            For a thumbnail, send me the game, your channel name, and the brief. For a bot, tell me what you need it to do.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
             {contactEmail ? (
@@ -62,7 +61,6 @@ export default function ContactFooter() {
 
         <div className="cinema-footer-bottom">
           <span>© {new Date().getFullYear()} Krishna Soni · Hyderabad</span>
-          <span>All game key art &amp; bot tools by Krishna Soni</span>
           <Link href="#top">Back to top</Link>
         </div>
       </div>

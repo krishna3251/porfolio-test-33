@@ -3,8 +3,8 @@
 import Image from "@/components/PortfolioImage";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo } from "react";
-import ArchiveCorridor3D from "@/components/ArchiveCorridor3D";
+import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import useSiteMedia from "@/hooks/useSiteMedia";
 import { portfolioImage } from "@/lib/portfolio-media";
 import {
@@ -14,7 +14,10 @@ import {
   getThumbnailViewerHref,
 } from "@/lib/thumbnails";
 
+const ArchiveCorridor3D = dynamic(() => import("@/components/ArchiveCorridor3D"));
+
 export default function WorkArchive({ groups }) {
+  const [showCorridor, setShowCorridor] = useState(false);
   const searchParams = useSearchParams();
   const { media } = useSiteMedia();
 
@@ -52,7 +55,7 @@ export default function WorkArchive({ groups }) {
 
   return (
     <>
-      <ArchiveCorridor3D items={filtered} activeCategory={active} />
+
 
       <div className="atlas-gallery-filter" id="gallery" tabIndex={-1}>
         <div role="group" aria-label="Filter thumbnails by game">
@@ -76,11 +79,15 @@ export default function WorkArchive({ groups }) {
             )
           )}
         </div>
+        <button className="gallery-view-switch" type="button" aria-expanded={showCorridor} onClick={() => setShowCorridor(!showCorridor)}>
+          {showCorridor ? "Close 3D gallery" : "Open 3D gallery"}
+        </button>
         <p role="status">
           {filtered.length} {filtered.length === 1 ? "artwork" : "artworks"}
         </p>
       </div>
 
+      {showCorridor && <ArchiveCorridor3D items={filtered} activeCategory={active} />}
       <div className="atlas-gallery-grid" key={active}>
         {filtered.map((item) => (
           <article key={item.id} className="atlas-work-card">

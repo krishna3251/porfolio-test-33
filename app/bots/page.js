@@ -13,7 +13,7 @@ const botsData = [
     name: "Lxeus",
     tagline: "Discord moderation & AI",
     version: "v.3.4.1",
-    description: "An elite moderation and AI chatbot system. Lxeus learns server patterns to preemptively manage toxicity while providing intelligent conversational utility and server analysis.",
+    description: "I built Lxeus to moderate Discord chat and answer members’ questions. Server settings changes require confirmation.",
     tags: ["Auto-Mod", "AI Chat", "Analytics"],
     image: "/images/bots/lexus.png",
     links: [{ label: "Repository", url: "https://github.com/krishna3251/lexus_dc.git" }],
@@ -96,7 +96,7 @@ const botsData = [
     name: "Damu",
     tagline: "Server setup & automation",
     version: "v.2.0.4",
-    description: "A high-performance guild template compiler. Damu reads structured JSON layouts to output fully compiled permission maps and channel configurations.",
+    description: "Damu turns a server template into Discord channels, roles, and permissions. Admins can preview the changes first.",
     tags: ["Compiler Core", "JSON Templates"],
     image: "/images/bots/deku.png",
     links: [{ label: "Repository", url: "https://github.com/krishnverma32/damu-server-builder" }],
@@ -204,7 +204,7 @@ export default function Bots() {
 
   return (
     <main id="main-content" tabIndex={-1} className="atlas-container atlas-destination-page atlas-bots-page">
-      <AtlasSectionHero section="Bot Lab" title="Bot" accent="Lab."
+      <AtlasSectionHero section="Bot Lab" title="Bot" accent="lab"
         description="Choose a bot to explore its artwork, features and example commands." />
       <div role="group" aria-label="Choose a bot" className="spatial-bot-picker">
         {botsData.map((bot) => {

@@ -1150,7 +1150,7 @@ export default function AdminStudio() {
                               assignSrcToSlot("flyThroughArtwork", thumb.src, thumb.title)
                             }
                           >
-                            Set 3D Flight
+                            Set reveal artwork
                           </button>
                           <button
                             type="button"

@@ -28,15 +28,15 @@ const martianMono = Martian_Mono({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tests-two-nu.vercel.app";
-const heroImage = "https://cdn.jsdelivr.net/gh/krishna3251/porfolio-test-33@main/public/images/genshin%20cinematic.png";
+const heroImage = "/reveal/krishna.webp";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Krishna Soni — AI Tools & Cinematic Game Art",
+    default: "Krishna Soni — Discord Bots & Gaming Thumbnails",
     template: "%s / Krishna Soni",
   },
-  description: "AI tools, Discord bots, and cinematic game key art by Krishna Soni.",
+  description: "Gaming thumbnails, Discord bots, and Python projects by Krishna Soni in Hyderabad.",
   applicationName: "Krishna Soni Portfolio",
   authors: [{ name: "Krishna Soni" }],
   creator: "Krishna Soni",
@@ -49,14 +49,14 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Krishna Soni",
-    title: "Krishna Soni — AI Tools & Cinematic Game Art",
-    description: "AI tools, Discord bots, and cinematic game key art by Krishna Soni.",
-    images: [{ url: heroImage, alt: "Whale Above Teyvat key art by Krishna Soni" }],
+    title: "Krishna Soni — Discord Bots & Gaming Thumbnails",
+    description: "Gaming thumbnails, Discord bots, and Python projects by Krishna Soni in Hyderabad.",
+    images: [{ url: heroImage, alt: "Krishna with a flute above a turquoise sea" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Krishna Soni — AI Tools & Cinematic Game Art",
-    description: "AI tools, Discord bots, and cinematic game key art by Krishna Soni.",
+    title: "Krishna Soni — Discord Bots & Gaming Thumbnails",
+    description: "Gaming thumbnails, Discord bots, and Python projects by Krishna Soni in Hyderabad.",
     images: [heroImage],
   },
 };
@@ -65,7 +65,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0f1f10",
+  themeColor: "#12191e",
   colorScheme: "dark",
 };
 

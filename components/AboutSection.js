@@ -1,14 +1,8 @@
 "use client";
 
 import Image from "@/components/PortfolioImage";
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import useSiteMedia from "@/hooks/useSiteMedia";
 import { portfolioImage } from "@/lib/portfolio-media";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function AboutSection() {
   const { media } = useSiteMedia();
@@ -19,69 +13,15 @@ export default function AboutSection() {
   );
   const copy = media.copy || {};
 
-  const sectionRef = useRef(null);
-  const panelRef = useRef(null);
-  const contentRef = useRef(null);
-
-  useGSAP(
-    () => {
-      const section = sectionRef.current;
-      const panel = panelRef.current;
-      const content = contentRef.current;
-      if (!section || !panel || !content) return;
-
-      const mm = gsap.matchMedia();
-      mm.add(
-        "(prefers-reduced-motion: no-preference) and (min-width: 768px)",
-        () => {
-          gsap.set(panel, { clipPath: "circle(14% at 50% 50%)" });
-          gsap.set(content, { opacity: 0 });
-
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: section,
-              start: "top 82%",
-              end: "center 48%",
-              scrub: 0.7,
-            },
-          });
-
-          tl.to(panel, {
-            clipPath: "circle(100% at 50% 50%)",
-            duration: 0.75,
-            ease: "power2.out",
-          }).to(
-            content,
-            {
-              opacity: 1,
-              duration: 0.35,
-              ease: "power2.out",
-            },
-            0.52
-          );
-
-          return () => {
-            tl.kill();
-            panel.style.removeProperty("clip-path");
-            content.style.removeProperty("opacity");
-          };
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
-
   return (
     <section
-      ref={sectionRef}
       className="iris-section"
       id="about"
       aria-labelledby="about-title"
     >
       <div className="cinema-wrap">
-        <div ref={panelRef} className="iris-panel">
-          <span className="iris-ring" aria-hidden="true" />
-          <div ref={contentRef} className="iris-grid">
+        <div className="iris-panel">
+          <div className="iris-grid">
             {portrait && (
               <div className="iris-portrait">
                 <Image
@@ -95,23 +35,18 @@ export default function AboutSection() {
             )}
 
             <div className="iris-copy">
-              <p className="cinema-eyebrow">04 · About · Hyderabad</p>
+              <p className="cinema-eyebrow">About me</p>
               <h2 id="about-title" className="cinema-h2">
-                I’m Krishna.
+                From Hyderabad.
               </h2>
               <p>
                 {copy.profileLead ||
-                  "I’m a developer who moves comfortably between code and visual design."}
+                  "I’m a BCA graduate from Hyderabad. I spend a lot of my time in two places: a Discord server and a thumbnail canvas."}
               </p>
               <p>
                 {copy.profileBody ||
-                  "My work spans Python systems, AI applications, Discord automation, web interfaces, and cinematic gaming artwork."}
+                  "I built Rukiya for the conversation that happens during a stream, and Lxeus for the moderators looking after it. On the design side, I work on the image a viewer sees before they click."}
               </p>
-              <div className="iris-facts">
-                <span>Hyderabad, India</span>
-                <span>Code + Key Art</span>
-                <span>Available for select projects</span>
-              </div>
             </div>
           </div>
         </div>

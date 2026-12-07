@@ -25,8 +25,8 @@ const work = [
   ],
   [
     "Visual design",
-    "Skirk / Genshin",
-    "Cinematic contrast built around a single character silhouette.",
+    "Skirk",
+    "A character thumbnail for Genshin Impact.",
     getThumbnailViewerHref("genshin skirk.png", "GENSHIN"),
     "selectedSkirk",
     "/images/genshin%20skirk.png",
@@ -34,7 +34,7 @@ const work = [
   [
     "Visual design",
     "Wuthering Waves",
-    "A neon city composition locked onto one focal character.",
+    "A character study set against a neon city.",
     getThumbnailViewerHref("wuwa cyberpunk 1.png", "WUWA"),
     "selectedWuwa",
     "/images/wuwa%20cyberpunk%201.png",
@@ -50,7 +50,7 @@ const work = [
   [
     "Visual design",
     "Valorant",
-    "Agent-focused key art with crisp edge lighting and contrast.",
+    "A Chamber thumbnail for Valorant.",
     getThumbnailViewerHref("valorant chamber velo.png", "VALORANT"),
     "selectedValorant",
     "/images/valorant%20chamber%20velo.png",
@@ -70,13 +70,12 @@ export default function SelectedWork() {
       <div className="cinema-wrap">
         <div className="cinema-section-head">
           <div>
-            <p className="cinema-eyebrow">01 · Selected Work</p>
             <h2 id="selected-title" className="cinema-h2">
-              Six frames and tools.
+              Selected work
             </h2>
           </div>
           <Link href="/thumbnails" className="cinema-btn">
-            Open full archive
+            All thumbnails
           </Link>
         </div>
 
