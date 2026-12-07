@@ -1814,7 +1814,14 @@ button {
 .reveal-art { touch-action: pan-y pinch-zoom; user-select: none; }
 .reveal-art img { pointer-events: none; }
 .reveal-layer { mask-image: linear-gradient(transparent, transparent); }
-.reveal-layer[data-full="true"] { mask-image: none; }
+.reveal-layer[data-full="true"], .reveal-art:focus-visible .reveal-layer { mask-image: none !important; }
+.reveal-hero .reveal-art:focus-visible { outline: 3px solid #102332; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-art:active .reveal-layer { mask-image: none; }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  .reveal-art:hover .reveal-layer { mask-image: none; }
+}
 .reveal-heading {
   position: relative;
   width: min(39%, 39rem);
@@ -1829,7 +1836,7 @@ button {
 }
 .reveal-heading h1 span { color: #fff3d0; }
 .reveal-intro { max-width: 28ch; margin: 1.5rem 0; font-size: clamp(1rem, 1.5vw, 1.35rem); font-weight: 550; line-height: 1.32; }
-.reveal-work-link, .reveal-controls button {
+.reveal-work-link {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -1840,20 +1847,7 @@ button {
   font-weight: 650;
   pointer-events: auto;
 }
-.reveal-work-link:hover, .reveal-controls button:hover { background: #263c49; }
-.reveal-controls {
-  position: absolute;
-  bottom: 1.2rem;
-  right: var(--wrap-pad);
-  display: flex;
-  align-items: center;
-  gap: .8rem;
-  padding: .22rem;
-  background: #f9f8f2;
-  border: 1px solid #172b36;
-  border-radius: 8px;
-}
-.reveal-hint { padding-left: .6rem; font-size: .875rem; }
+.reveal-work-link:hover { background: #263c49; }
 .reveal-hero :focus-visible { outline: 3px solid white; box-shadow: 0 0 0 6px #102332; }
 .cinema-work-card { background: transparent; border: 0; border-radius: 0; }
 .cinema-work-media { aspect-ratio: 16/9; background: var(--p-surface); border-radius: 4px; }
@@ -1892,11 +1886,8 @@ button {
   .reveal-heading h1 span { color: #17799a; }
   .reveal-intro { max-width: 36ch; margin: .9rem 0; }
   .reveal-art { position: relative; aspect-ratio: 1.65; }
-  .reveal-controls { position: static; border: 0; border-radius: 0; padding: .6rem var(--wrap-pad); background: #e7f7fc; justify-content: flex-end; }
-  .reveal-hint { display: none; }
   .portfolio-index { grid-template-columns: 1fr; gap: 1.2rem; }
 }
-@media (prefers-reduced-motion: reduce) { .reveal-hint { display: none; } }
 
 @media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .gallery-view-switch { display: none; }

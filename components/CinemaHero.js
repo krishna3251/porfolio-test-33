@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import useSiteMedia from "@/hooks/useSiteMedia";
@@ -91,17 +91,18 @@ export default function CinemaHero({ slots, copy }) {
   const words = { ...copy, ...media.copy };
   const base = portfolioImage(settings.heroShowcase?.src, settings.heroShowcase);
   const gear = portfolioImage(settings.flyThroughArtwork?.src, settings.flyThroughArtwork);
-  const [full, setFull] = useState(false);
   const stage = useRef(null);
   const layer = useRef(null);
-  useCometMask(stage, layer, Boolean(base && gear && !full));
+  useCometMask(stage, layer, Boolean(base && gear));
 
   return (
     <section className="reveal-hero" aria-labelledby="portfolio-title">
-      <div className="reveal-art" ref={stage} id="portfolio-art" aria-hidden="true">
+      <div className="reveal-art" ref={stage} id="portfolio-art"
+        role="img" tabIndex={base && gear ? 0 : undefined}
+        aria-label={base && gear ? "Krishna artwork. Focus or swipe to reveal Gear 5 Luffy." : "Portfolio artwork"}>
         {base && <Image {...base} fill priority sizes="100vw" alt="" draggable={false} />}
         {gear && (
-          <div className="reveal-layer" data-full={full || !base} ref={layer}>
+          <div className="reveal-layer" data-full={!base} ref={layer}>
             <Image {...gear} fill loading="eager" sizes="100vw" alt="" draggable={false} />
           </div>
         )}
@@ -112,15 +113,6 @@ export default function CinemaHero({ slots, copy }) {
         <p className="reveal-intro">{words.heroDescription}</p>
         <Link href="#work" className="reveal-work-link">See my work</Link>
       </div>
-      {base && gear && (
-        <div className="reveal-controls">
-          <span className="reveal-hint">Move across the artwork</span>
-          <button type="button" aria-controls="portfolio-art" aria-pressed={full}
-            aria-label="Show Gear 5 Luffy" onClick={() => setFull(!full)}>
-            {full ? "Show Krishna" : "Show Gear 5 Luffy"}
-          </button>
-        </div>
-      )}
     </section>
   );
 }
