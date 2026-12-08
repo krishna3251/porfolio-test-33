@@ -58,7 +58,7 @@ function useCometMask(stage, layer, enabled) {
       head ??= { ...target };
       const isMouse = event.pointerType === "mouse";
       const shortSide = Math.min(bounds.width, bounds.height);
-      radius = isMouse ? Math.max(32, Math.min(48, shortSide * 0.06)) : Math.max(64, shortSide * 0.28);
+      radius = isMouse ? Math.max(56, Math.min(80, shortSide * 0.1)) : Math.max(64, shortSide * 0.28);
       trailLength = isMouse ? 3 : 18;
       followSpeed = isMouse ? 1 : 0.28;
       if (!frame) frame = requestAnimationFrame(paint);
