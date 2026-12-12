@@ -12,10 +12,10 @@
     "radius": 12
   },
   "copy": {
-    "heroEyebrow": "Developer & thumbnail designer · Hyderabad",
-    "heroDescription": "I build Discord bots and design gaming thumbnails for creators.",
-    "profileLead": "I’m looking for my first role as an AI application engineer. I build tools for the gaming communities I spend time in.",
-    "profileBody": "I built Rukiya to answer viewers in YouTube live chat and Lxeus to help moderators on Discord. I also design thumbnails for gaming channels."
+    "heroEyebrow": "AI applications · Hyderabad",
+    "heroDescription": "I build Discord and YouTube bots for gaming communities.",
+    "profileLead": "I’m Krishna Soni, a BCA graduate looking for my first role in AI application engineering.",
+    "profileBody": "I spend time in gaming communities on both sides of the stream. I build tools for the people running the chat and design the thumbnail viewers see before they join."
   },
   "slots": {
     "heroShowcase": {
@@ -1529,7 +1529,7 @@
       "filename": "thumbnail-28076ac9-0ec4-4e9b-8285-bbd9f87b7614-golden-hour-doves-beneath-krishna.png",
       "src": "/uploads/thumbnail-28076ac9-0ec4-4e9b-8285-bbd9f87b7614-golden-hour-doves-beneath-krishna.png",
       "category": "WUWA",
-      "title": "Golden Hour Doves Beneath Krishna",
+      "title": "Golden Hour",
       "subtitle": "",
       "createdAt": "2026-10-16T19:01:36.108Z"
     },
@@ -1538,7 +1538,7 @@
       "filename": "thumbnail-2eaf5584-e2c8-43c2-9f17-8ccbc4638024-lavender-lily-garden-krishna-anime-portrai.png",
       "src": "/uploads/thumbnail-2eaf5584-e2c8-43c2-9f17-8ccbc4638024-lavender-lily-garden-krishna-anime-portrai.png",
       "category": "WUWA",
-      "title": "Lavender Lily Garden  Krishna Anime Portrait",
+      "title": "Lavender Lily Garden",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.947Z"
     },
@@ -1547,7 +1547,7 @@
       "filename": "thumbnail-b09466cb-b143-4531-8299-5c2f50c13fd4-a581f001-1243-40b9-bc77-283ed9fc1e27.webp",
       "src": "/uploads/thumbnail-b09466cb-b143-4531-8299-5c2f50c13fd4-a581f001-1243-40b9-bc77-283ed9fc1e27.webp",
       "category": "GENSHIN",
-      "title": "A581f001 1243 40b9 Bc77 283ed9fc1e27",
+      "title": "Blossoms in Jade",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1556,7 +1556,7 @@
       "filename": "thumbnail-63f7e072-93b2-4064-b76f-4895824ea2eb-d6e188ca-9b53-4fde-a6c2-53e6df2c43de.webp",
       "src": "/uploads/thumbnail-63f7e072-93b2-4064-b76f-4895824ea2eb-d6e188ca-9b53-4fde-a6c2-53e6df2c43de.webp",
       "category": "GENSHIN",
-      "title": "D6e188ca 9b53 4fde A6c2 53e6df2c43de",
+      "title": "Moonlit Grove",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1565,7 +1565,7 @@
       "filename": "thumbnail-fda1e2be-488a-4ac3-b460-bf289372598a-edf935b5-c2cc-45e1-a554-90538d692e24.png",
       "src": "/uploads/thumbnail-fda1e2be-488a-4ac3-b460-bf289372598a-edf935b5-c2cc-45e1-a554-90538d692e24.png",
       "category": "GENSHIN",
-      "title": "Edf935b5 C2cc 45e1 A554 90538d692e24",
+      "title": "A Glance in Amber",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1592,7 +1592,7 @@
       "filename": "thumbnail-aea69761-9248-497b-814d-d3479fc38b2a-krishna-genshin-vogue-editorial.png",
       "src": "/uploads/thumbnail-aea69761-9248-497b-814d-d3479fc38b2a-krishna-genshin-vogue-editorial.png",
       "category": "GENSHIN",
-      "title": "Krishna  Genshin Vogue Editorial",
+      "title": "Krishna in Vogue",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1610,7 +1610,7 @@
       "filename": "thumbnail-6eb8f47a-e407-4a7f-a143-6a82a1418a80-24c5502d-3747-4de1-b83a-3cb7f034d186.png",
       "src": "/uploads/thumbnail-6eb8f47a-e407-4a7f-a143-6a82a1418a80-24c5502d-3747-4de1-b83a-3cb7f034d186.png",
       "category": "HSR",
-      "title": "24c5502d 3747 4de1 B83a 3cb7f034d186",
+      "title": "Scarlet in Ink",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1619,7 +1619,7 @@
       "filename": "thumbnail-09351aac-64c1-4a64-a90e-9e265d2dd7ba-15333546-b883-49ed-9d0b-3a162bd3da1c.png",
       "src": "/uploads/thumbnail-09351aac-64c1-4a64-a90e-9e265d2dd7ba-15333546-b883-49ed-9d0b-3a162bd3da1c.png",
       "category": "HSR",
-      "title": "15333546 B883 49ed 9d0b 3a162bd3da1c",
+      "title": "Under the Spotlight",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1628,7 +1628,7 @@
       "filename": "thumbnail-b704d976-950f-47e6-9a02-0f1290987cdc-c1800346-5167-4a1f-bd46-0fe7ff89175d.webp",
       "src": "/uploads/thumbnail-b704d976-950f-47e6-9a02-0f1290987cdc-c1800346-5167-4a1f-bd46-0fe7ff89175d.webp",
       "category": "HSR",
-      "title": "C1800346 5167 4a1f Bd46 0fe7ff89175d",
+      "title": "Queen of Cards",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1637,7 +1637,7 @@
       "filename": "thumbnail-f41b2a47-4cf6-4d48-ad88-2c4268a4dbca-d7ebae24-0a35-4d6b-bada-28a0b567606f.png",
       "src": "/uploads/thumbnail-f41b2a47-4cf6-4d48-ad88-2c4268a4dbca-d7ebae24-0a35-4d6b-bada-28a0b567606f.png",
       "category": "HSR",
-      "title": "D7ebae24 0a35 4d6b Bada 28a0b567606f",
+      "title": "Crimson Veil",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1646,7 +1646,7 @@
       "filename": "thumbnail-c3476130-85e1-438d-8ac3-87858d5fa5e7-fb98a2a0-0d91-4636-9c25-08f66cc09fdf.png",
       "src": "/uploads/thumbnail-c3476130-85e1-438d-8ac3-87858d5fa5e7-fb98a2a0-0d91-4636-9c25-08f66cc09fdf.png",
       "category": "HSR",
-      "title": "Fb98a2a0 0d91 4636 9c25 08f66cc09fdf",
+      "title": "A Crown of Rose Light",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1655,7 +1655,7 @@
       "filename": "thumbnail-0447c6c2-5436-4de8-9bbd-a00f1f690326-file-00000000f38481faa281c0c22a6ef981.png",
       "src": "/uploads/thumbnail-0447c6c2-5436-4de8-9bbd-a00f1f690326-file-00000000f38481faa281c0c22a6ef981.png",
       "category": "HSR",
-      "title": "File 00000000f38481faa281c0c22a6ef981",
+      "title": "Violet Wings",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1664,7 +1664,7 @@
       "filename": "thumbnail-dacf2d37-5567-416e-ba62-77a40dc192ca-file-0000000069cc8211bd384f2d92b5d6a1.webp",
       "src": "/uploads/thumbnail-dacf2d37-5567-416e-ba62-77a40dc192ca-file-0000000069cc8211bd384f2d92b5d6a1.webp",
       "category": "HSR",
-      "title": "File 0000000069cc8211bd384f2d92b5d6a1",
+      "title": "Midnight Blue Roses",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1673,7 +1673,7 @@
       "filename": "thumbnail-a72fb82e-1458-458e-ac81-79e6726150e1-content.png",
       "src": "/uploads/thumbnail-a72fb82e-1458-458e-ac81-79e6726150e1-content.png",
       "category": "WUWA",
-      "title": "Content",
+      "title": "Roses by Candlelight",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1682,7 +1682,7 @@
       "filename": "thumbnail-a8802dbd-aa44-44f0-b7d0-b7b59e69fad9-ca144dbe-96e3-45a7-8cc6-3c11511ea57f.webp",
       "src": "/uploads/thumbnail-a8802dbd-aa44-44f0-b7d0-b7b59e69fad9-ca144dbe-96e3-45a7-8cc6-3c11511ea57f.webp",
       "category": "WUWA",
-      "title": "Ca144dbe 96e3 45a7 8cc6 3c11511ea57f",
+      "title": "Ocean in Bloom",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1700,7 +1700,7 @@
       "filename": "thumbnail-e34ccf9c-1738-4ff1-ae7e-266795725cf6-592bb188-2db4-44bd-a456-7de5fdeae96c.webp",
       "src": "/uploads/thumbnail-e34ccf9c-1738-4ff1-ae7e-266795725cf6-592bb188-2db4-44bd-a456-7de5fdeae96c.webp",
       "category": "GENSHIN",
-      "title": "592bb188 2db4 44bd A456 7de5fdeae96c",
+      "title": "The Frozen Chessboard",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1709,7 +1709,7 @@
       "filename": "thumbnail-7a01e5cc-421b-49c8-8be2-3644b86a6e80-a9042665-ae41-40f8-8496-7d4f135a2294.webp",
       "src": "/uploads/thumbnail-7a01e5cc-421b-49c8-8be2-3644b86a6e80-a9042665-ae41-40f8-8496-7d4f135a2294.webp",
       "category": "GENSHIN",
-      "title": "A9042665 Ae41 40f8 8496 7d4f135a2294",
+      "title": "Blue Hour in the Garden",
       "subtitle": "",
       "createdAt": "2026-11-29T17:21:05.948Z"
     },
@@ -1718,7 +1718,7 @@
       "filename": "thumbnail-47d04fe7-96d9-45b0-a8f8-8ee7a9b80ec7-934320242-2093273868013895-605708500327983.png",
       "src": "/uploads/thumbnail-47d04fe7-96d9-45b0-a8f8-8ee7a9b80ec7-934320242-2093273868013895-605708500327983.png",
       "category": "HSR",
-      "title": "934320242 2093273868013895 6057085003279835940 N",
+      "title": "Royal S in Autumn Light",
       "subtitle": "",
       "createdAt": "2026-11-29T17:24:09.171Z"
     },
@@ -1727,7 +1727,7 @@
       "filename": "thumbnail-c2fc6f1d-6c78-4091-a9b5-b1f39a6cb1b2-935743900-1515348020442973-773647687468414.png",
       "src": "/uploads/thumbnail-c2fc6f1d-6c78-4091-a9b5-b1f39a6cb1b2-935743900-1515348020442973-773647687468414.png",
       "category": "HSR",
-      "title": "935743900 1515348020442973 7736476874684149911 N",
+      "title": "Royal S After Midnight",
       "subtitle": "",
       "createdAt": "2026-11-29T17:24:09.171Z"
     },
@@ -1745,7 +1745,7 @@
       "filename": "thumbnail-db9d9e4d-5802-4811-ad0b-0ddfa6ecd56d-moonlit-halloween-masquerade-krishna.png",
       "src": "/uploads/thumbnail-db9d9e4d-5802-4811-ad0b-0ddfa6ecd56d-moonlit-halloween-masquerade-krishna.png",
       "category": "GENSHIN",
-      "title": "Moonlit Halloween Masquerade  Krishna",
+      "title": "Moonlit Masquerade",
       "subtitle": "",
       "createdAt": "2026-11-29T17:24:09.171Z"
     },
@@ -1763,7 +1763,7 @@
       "filename": "thumbnail-e4b6f14e-0317-4a6e-9dde-3351842a759e-lavender-lily-garden-krishna-anime-portrai.png",
       "src": "/uploads/thumbnail-e4b6f14e-0317-4a6e-9dde-3351842a759e-lavender-lily-garden-krishna-anime-portrai.png",
       "category": "WUWA",
-      "title": "Lavender Lily Garden  Krishna Anime Portrait",
+      "title": "Lavender Lily Garden",
       "subtitle": "",
       "createdAt": "2026-11-29T17:24:09.171Z"
     }

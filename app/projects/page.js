@@ -7,7 +7,7 @@ export default function ProjectsPage() {
   return (
     <main id="main-content" tabIndex={-1} className="atlas-container atlas-destination-page">
       <AtlasSectionHero section="Projects" title="Software" accent="projects"
-        description="Tools I’ve built for Discord servers and YouTube streams, with source code where available." />
+        description="Tools for moderators and streamers, plus a small memory experiment. Try the local examples or read the source." />
       <ProjectsSection />
     </main>
   );

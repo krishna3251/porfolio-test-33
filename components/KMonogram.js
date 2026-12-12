@@ -5,7 +5,7 @@ export const K_MONOGRAM_PATH =
 export const K_MONOGRAM_CENTRE = [32, 50];
 export const K_MONOGRAM_RIN = 14;
 
-export default function KMonogram({ className = "", size = 24, title }) {
+export default function KMonogram({ className = "", size = 24, title, feather = false }) {
   return (
     <svg
       className={className}
@@ -17,7 +17,15 @@ export default function KMonogram({ className = "", size = 24, title }) {
       role={title ? "img" : undefined}
     >
       {title ? <title>{title}</title> : null}
-      <path d={K_MONOGRAM_PATH} />
+      {feather ? (
+        <>
+          <path d="M10 19h17v33l16-19 12 10-13 14 33 34H52L27 64v27H10z" />
+          <path d="M36 53Q38 7 92 4Q95 51 36 53Z" fill="#57c8eb" />
+          <path d="M43 47Q49 17 82 14Q81 44 43 47Z" />
+          <circle cx="65" cy="30" r="10" fill="#10171d" />
+          <path d="M32 56L63 30" stroke="#10171d" strokeWidth="4" />
+        </>
+      ) : <path d={K_MONOGRAM_PATH} />}
     </svg>
   );
 }

@@ -18,7 +18,7 @@ export default function ContactFooter() {
 
         <div className="cinema-close-row">
           <p className="cinema-lead">
-            For a thumbnail, send me the game, your channel name, and the brief. For a bot, tell me what you need it to do.
+            I’m open to AI application engineering roles and bot projects. For a thumbnail, share your channel and game.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
             {contactEmail ? (
@@ -48,6 +48,9 @@ export default function ContactFooter() {
                 Connect on LinkedIn
               </a>
             )}
+            <a href="https://krishna-gaming-thumbnails.chalkystar4096.chatgpt.site" className="cinema-btn">
+              Request a thumbnail<span className="link-arrow" aria-hidden="true" />
+            </a>
             <a
               href="https://github.com/krishna3251"
               target="_blank"

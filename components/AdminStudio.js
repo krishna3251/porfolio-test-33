@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import KMonogram from "@/components/KMonogram";
 import { invalidateSiteMediaCache } from "@/hooks/useSiteMedia";
 import { normalizeLocalMediaSrc } from "@/lib/portfolio-media";
-import { THUMBNAIL_FILENAMES, getShortLabel, getThumbnailSrc } from "@/lib/thumbnails";
+import { THUMBNAIL_FILENAMES, cleanArtworkTitle, getShortLabel, getThumbnailSrc } from "@/lib/thumbnails";
 
 const CATEGORIES = [
   { value: "GENSHIN", label: "Genshin Impact" },
@@ -81,7 +81,7 @@ function inferCategory(name) {
 }
 
 function titleFromFilename(name) {
-  return String(name || "Untitled")
+  return cleanArtworkTitle(name)
     .replace(/\.[^.]+$/, "")
     .replace(/[-_]+/g, " ")
     .replace(/\b\w/g, (c) => c.toUpperCase())

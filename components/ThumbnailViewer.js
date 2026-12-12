@@ -158,7 +158,7 @@ export default function ThumbnailViewer({ item, archiveHref, previous, next, fir
         <div className="cinema-viewer-caption" aria-live="polite">
           <span>{game}</span>
           <h1>{item.title}</h1>
-          <p>{item.subtitle}</p>
+          {item.subtitle && <p>{item.subtitle}</p>}
         </div>
         <p className="cinema-viewer-hint"><kbd>←</kbd> <kbd>→</kbd> {zoomed ? "Pan artwork" : "Browse artwork"}</p>
         <div className="spatial-viewer-actions">

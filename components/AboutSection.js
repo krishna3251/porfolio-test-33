@@ -4,11 +4,11 @@ import Image from "@/components/PortfolioImage";
 import useSiteMedia from "@/hooks/useSiteMedia";
 import { portfolioImage } from "@/lib/portfolio-media";
 
-export default function AboutSection() {
-  const { media } = useSiteMedia();
+export default function AboutSection({ initialMedia }) {
+  const { media } = useSiteMedia(initialMedia);
   const { aboutPortrait } = media.slots || {};
   const portrait = portfolioImage(
-    aboutPortrait?.src || "/hero_krishna.jpg",
+    aboutPortrait?.src || "/hero_krishna_vertical.jpg",
     aboutPortrait
   );
   const copy = media.copy || {};
@@ -27,7 +27,7 @@ export default function AboutSection() {
                 <Image
                   {...portrait}
                   fill
-                  alt="Krishna Soni portrait"
+                  alt="Illustration of Krishna playing a flute"
                   sizes="(max-width:820px) 90vw, 34vw"
                   quality={75}
                 />
@@ -37,7 +37,7 @@ export default function AboutSection() {
             <div className="iris-copy">
               <p className="cinema-eyebrow">About me</p>
               <h2 id="about-title" className="cinema-h2">
-                From Hyderabad.
+                Hello from Hyderabad.
               </h2>
               <p>
                 {copy.profileLead ||

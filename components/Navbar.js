@@ -11,10 +11,9 @@ import KMonogram from "@/components/KMonogram";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const navItems = [
-  ["/#work", "Work"],
-  ["/thumbnails", "Thumbnails"],
   ["/projects", "Projects"],
   ["/bots", "Bot Lab"],
+  ["/thumbnails", "Thumbnails"],
   ["/#about", "About"],
 ];
 
@@ -66,7 +65,7 @@ export default function Navbar() {
           onClick={() => setMenuPath(null)}
         >
           <span className="cinema-brand-mark" aria-hidden="true">
-            <KMonogram size={18} />
+            <KMonogram size={37} feather />
           </span>
           <span translate="no">KRISHNA</span>
         </Link>
@@ -86,7 +85,7 @@ export default function Navbar() {
 
         <div className="cinema-nav-actions">
           <Link href="/#contact" className="cinema-btn cinema-btn--primary cinema-nav-cta">
-            Talk to me
+            Contact<span className="link-arrow" aria-hidden="true" />
           </Link>
           <button
             ref={menuButton}
@@ -125,7 +124,7 @@ export default function Navbar() {
             className="cinema-btn cinema-btn--primary"
             onClick={() => setMenuPath(null)}
           >
-            Talk to me
+            Contact<span className="link-arrow" aria-hidden="true" />
           </Link>
         </nav>
       )}

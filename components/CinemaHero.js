@@ -105,10 +105,10 @@ export default function CinemaHero({ slots, copy }) {
       <div className="reveal-art" ref={stage} id="portfolio-art"
         role="img" tabIndex={base && gear ? 0 : undefined}
         aria-label={base && gear ? "Krishna artwork. Focus or swipe to reveal Gear 5 Luffy." : "Portfolio artwork"}>
-        {base && <Image {...base} fill priority sizes="100vw" alt="" draggable={false} />}
+        {base && <Image {...base} unoptimized={base.unoptimized || base.src.startsWith("/reveal/")} fill fetchPriority="high" loading="eager" sizes="100vw" alt="" draggable={false} />}
         {gear && (
           <div className="reveal-layer" data-full={!base} ref={layer}>
-            <Image {...gear} fill loading="eager" sizes="100vw" alt="" draggable={false} />
+            <Image {...gear} unoptimized={gear.unoptimized || gear.src.startsWith("/reveal/")} fill loading="eager" sizes="100vw" alt="" draggable={false} />
           </div>
         )}
       </div>
@@ -116,7 +116,10 @@ export default function CinemaHero({ slots, copy }) {
         <p className="reveal-byline">{words.heroEyebrow}</p>
         <h1 id="portfolio-title">Krishna <br />Soni<span>.</span></h1>
         <p className="reveal-intro">{words.heroDescription}</p>
-        <Link href="#work" className="reveal-work-link">See my work</Link>
+        <div className="reveal-links">
+          <Link href="#work" className="reveal-work-link">View projects <span aria-hidden="true">↓</span></Link>
+          <Link href="#artwork" className="reveal-art-link">Thumbnails</Link>
+        </div>
       </div>
     </section>
   );

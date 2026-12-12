@@ -15,7 +15,7 @@ export default function ThumbnailsPage() {
   return (
     <main id="main-content" tabIndex={-1} className="atlas-container atlas-destination-page">
       <AtlasSectionHero section="Thumbnails" title="Gaming" accent="thumbnails"
-        description={`${total} pieces. Filter by game or open an image for a closer look.`} />
+        description={`A selection of my work for gaming channels. Browse all ${total} designs or choose a game.`} />
       <WorkArchive groups={groups} />
     </main>
   );

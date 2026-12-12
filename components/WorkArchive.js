@@ -9,6 +9,7 @@ import useSiteMedia from "@/hooks/useSiteMedia";
 import { portfolioImage } from "@/lib/portfolio-media";
 import {
   THUMBNAIL_CATEGORIES,
+  selectArtworks,
   getThumbnailArchiveHref,
   getThumbnailGameName,
   getThumbnailViewerHref,
@@ -27,7 +28,7 @@ export default function WorkArchive({ groups }) {
         const settings = media.overrides?.[item.filename];
         return {
           ...item,
-          image: portfolioImage(settings?.src || item.src, settings),
+          image: portfolioImage(settings?.src || item.src, settings, "contain"),
         };
       }),
     [groups, media.overrides]
@@ -42,47 +43,39 @@ export default function WorkArchive({ groups }) {
   }, [items]);
 
   const requestedCategory = searchParams.get("category");
-  const active =
-    THUMBNAIL_CATEGORIES.includes(requestedCategory) && counts[requestedCategory]
-      ? requestedCategory
-      : "ALL";
-  const filtered =
-    active === "ALL" ? items : items.filter((item) => item.label === active);
+  const picks = selectArtworks(items, "PICKS");
+  const active = (!requestedCategory || requestedCategory === "PICKS") && picks.length
+    ? "PICKS"
+    : counts[requestedCategory] && THUMBNAIL_CATEGORIES.includes(requestedCategory)
+      ? requestedCategory : "ALL";
+  const filtered = active === "PICKS" ? picks : selectArtworks(items, active);
 
   function setActive(category) {
-    window.history.replaceState(null, "", getThumbnailArchiveHref(category));
+    window.history.replaceState(null, "", getThumbnailArchiveHref(category) + "#gallery");
   }
 
   return (
     <>
-
-
       <div className="atlas-gallery-filter" id="gallery" tabIndex={-1}>
-        <div role="group" aria-label="Filter thumbnails by game">
-          <button
-            type="button"
-            aria-pressed={active === "ALL"}
-            onClick={() => setActive("ALL")}
-          >
+        <div role="group" aria-label="Gallery collection">
+          {!!picks.length && <button type="button" aria-pressed={active === "PICKS"} onClick={() => setActive("PICKS")}>
+            Selected <b>{picks.length}</b>
+          </button>}
+          <button type="button" aria-pressed={active === "ALL"} onClick={() => setActive("ALL")}>
             All <b>{items.length}</b>
           </button>
-          {THUMBNAIL_CATEGORIES.filter((category) => counts[category]).map(
-            (category) => (
-              <button
-                type="button"
-                key={category}
-                aria-pressed={active === category}
-                onClick={() => setActive(category)}
-              >
-                {getThumbnailGameName(category)} <b>{counts[category]}</b>
-              </button>
-            )
-          )}
+          <select aria-label="Filter by game" value={counts[active] ? active : ""}
+            onChange={event => setActive(event.target.value || "ALL")}>
+            <option value="">By game</option>
+            {THUMBNAIL_CATEGORIES.filter(category => counts[category]).map(category =>
+              <option key={category} value={category}>{getThumbnailGameName(category)} ({counts[category]})</option>
+            )}
+          </select>
         </div>
         <button className="gallery-view-switch" type="button" aria-expanded={showCorridor} onClick={() => setShowCorridor(!showCorridor)}>
           {showCorridor ? "Close 3D gallery" : "Open 3D gallery"}
         </button>
-        <p role="status">
+        <p role="status" className="sr-only">
           {filtered.length} {filtered.length === 1 ? "artwork" : "artworks"}
         </p>
       </div>
@@ -100,6 +93,7 @@ export default function WorkArchive({ groups }) {
                 {item.image && (
                   <Image
                     {...item.image}
+                    unoptimized={item.image.unoptimized && !item.image.src.startsWith("/api/uploads/")}
                     fill
                     alt=""
                     sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw"
