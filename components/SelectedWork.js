@@ -2,9 +2,10 @@
 
 import Image from "@/components/PortfolioImage";
 import Link from "next/link";
+import { resetSurface, tiltSurface } from "@/lib/surface-depth";
 import useSiteMedia from "@/hooks/useSiteMedia";
 import { portfolioImage } from "@/lib/portfolio-media";
-import { getThumbnailViewerHref } from "@/lib/thumbnails";
+import { getThumbnailArchiveHref, getThumbnailViewerHref } from "@/lib/thumbnails";
 
 const goldenHourFile = "thumbnail-28076ac9-0ec4-4e9b-8285-bbd9f87b7614-golden-hour-doves-beneath-krishna.png";
 
@@ -28,11 +29,14 @@ export default function SelectedWork({ initialSlots }) {
     <section id="artwork" className="cinema-section cinema-wrap work-selection" aria-label="Selected work">
       <div className="cinema-section-head">
         <h2 className="cinema-h2">Selected thumbnails</h2>
-        <Link className="work-index-link" href="/thumbnails">Explore gallery<span className="link-arrow" aria-hidden="true" /></Link>
+        <div className="work-views">
+          <Link className="work-index-link" href={getThumbnailArchiveHref("ALL")}>View all</Link>
+          <Link className="exhibition-link" href={getThumbnailArchiveHref("PICKS", true)}>Enter 3D gallery<span className="link-arrow" aria-hidden="true" /></Link>
+        </div>
       </div>
       <div className="work-art-grid">
         {artworks.map((item) => (
-          <Link key={item.slot} className="work-art" href={item.href}>
+          <Link key={item.slot} className="work-art" href={item.href} onPointerMove={tiltSurface} onPointerLeave={resetSurface}>
             <div className="work-image">
               <WorkImage item={item} slots={slots} sizes="(max-width: 680px) 100vw, 50vw" />
             </div>

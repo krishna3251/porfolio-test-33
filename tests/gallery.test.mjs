@@ -43,3 +43,19 @@ test("avoid file IDs and keep meaningful titles", () => {
   }
   assert.equal(cleanArtworkTitle("Chapter 12"), "Chapter 12");
 });
+
+test("3D links return to the same frame and collection without changing grid URLs", () => {
+  for (const category of ["PICKS", "ALL", ...THUMBNAIL_CATEGORIES]) {
+    const collection = selectArtworks(items, category);
+    for (const [index, item] of collection.entries()) {
+      const viewer = new URL(getThumbnailViewerHref(item.filename, category, true), "https://example.org");
+      assert.equal(viewer.searchParams.get("view"), "3d");
+      const archive = new URL(getThumbnailArchiveHref(viewer.searchParams.get("category"), true, index), viewer);
+      assert.equal(archive.searchParams.get("view"), "3d");
+      const returned = selectArtworks(items, archive.searchParams.get("category") || "PICKS");
+      assert.equal(returned[Number(archive.searchParams.get("frame"))].filename, viewer.searchParams.get("file"));
+    }
+  }
+  assert.equal(getThumbnailArchiveHref("PICKS"), "/thumbnails");
+  assert.equal(getThumbnailArchiveHref("ALL", false, 2), "/thumbnails?category=ALL");
+});

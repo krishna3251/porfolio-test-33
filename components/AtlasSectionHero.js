@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function AtlasSectionHero({ section, title, accent, description }) {
+export default function AtlasSectionHero({ section, title, accent, description, children }) {
   return (
     <header className="atlas-section-hero">
       <nav className="atlas-breadcrumb" aria-label="Breadcrumb">
@@ -9,6 +9,7 @@ export default function AtlasSectionHero({ section, title, accent, description }
       <div className="atlas-section-hero-inner">
         <h1>{title} <em>{accent}</em></h1>
         <p>{description}</p>
+        {children}
       </div>
     </header>
   );

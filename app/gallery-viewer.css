@@ -311,3 +311,19 @@
 @media (max-width: 600px) {
   .cinema-viewer-header { padding-right: 4rem; }
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spatial-viewer-stage[data-inspecting="false"] .cinema-viewer-screen {
+    transform: perspective(1800px) rotateX(calc(var(--depth-x, 0deg) * .4)) rotateY(calc(var(--depth-y, 0deg) * .4));
+    transition: transform .2s ease-out;
+  }
+}
+
+.viewer-unavailable {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+}

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getThumbnailGameName } from "@/lib/thumbnails";
 import { resetSurface, tiltSurface } from "@/lib/surface-depth";
+import { normalizeLocalMediaSrc } from "@/lib/portfolio-media";
 import useSiteMedia from "@/hooks/useSiteMedia";
 
 const formatFrame = (number) => String(number).padStart(2, "0");
@@ -17,18 +18,19 @@ function placeZoom(screen, x, y) {
   screen.style.setProperty("--inspect-y", `${limit(y)}%`);
 }
 
-export default function ThumbnailViewer({ item, archiveHref, previous, next, first, last, index, total }) {
+export default function ThumbnailViewer({ item, initialOverride, archiveHref, exhibition, previous, next, first, last, index, total }) {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
   const { media } = useSiteMedia();
-  const override = media.overrides?.[item.filename] || {};
-  const artworkSrc = override.src || item.src;
+  const override = media.overrides?.[item.filename] || initialOverride || {};
+  const artworkSrc = normalizeLocalMediaSrc(override.src || item.src);
+  const [missing, setMissing] = useState(null);
   const gesture = useRef(null);
   const screen = useRef(null);
   const zoomOrigin = useRef({ x: 50, y: 50 });
   const [inspectedId, setInspectedId] = useState(null);
   const zoomed = inspectedId === item.id;
-  const visible = override.visible !== false;
+  const visible = override.visible !== false && missing !== artworkSrc;
 
   useEffect(() => {
     function handleKey(event) {
@@ -112,7 +114,7 @@ export default function ThumbnailViewer({ item, archiveHref, previous, next, fir
     }}>
       <header className="cinema-viewer-header">
         <Link href={archiveHref} className="cinema-viewer-back">
-          <span aria-hidden="true">‹</span> Gallery
+          <span aria-hidden="true">‹</span> {exhibition ? "3D gallery" : "Gallery"}
         </Link>
         <div className="cinema-viewer-counter" aria-label={`Artwork ${index + 1} of ${total}`}>
           <strong>{formatFrame(index + 1)}</strong>
@@ -140,6 +142,7 @@ export default function ThumbnailViewer({ item, archiveHref, previous, next, fir
               transition={{ duration: reduceMotion ? 0 : 0.34, ease: [0.22, 1, 0.36, 1] }}>
               {visible && <Image
                 src={artworkSrc}
+                onUnavailable={() => setMissing(artworkSrc)}
                 alt={item.title}
                 fill
                 sizes="(max-width: 720px) 95vw, (min-width: 1600px) 1344px, 85vw"
@@ -149,6 +152,7 @@ export default function ThumbnailViewer({ item, archiveHref, previous, next, fir
                 draggable={false}
                 style={{ opacity: override.opacity ?? 1 }}
               />}
+              {!visible && <p role="status" className="viewer-unavailable">Artwork unavailable. Try the next design.</p>}
             </motion.div>
           </AnimatePresence>
         </div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "@/components/PortfolioImage";
 import { portfolioImage } from "@/lib/portfolio-media";
 import { projects } from "@/lib/projects";
+import styles from "./ProjectDemo.module.css";
 
 function Moderation() {
   const [seconds, setSeconds] = useState(10);
@@ -103,14 +104,36 @@ function Greeting() {
 
 const examples = { lxeus: Moderation, rukiya: Stream, damu: Channels, r34: Greeting, "ai-chatbot": Memory };
 
+// Keep the original portraits framed in a wide banner.
+const portraitY = { lxeus: 16, rukiya: 3, damu: 46, r34: 23 };
+
+function moveLens(event) {
+  if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+  const art = event.currentTarget;
+  const { left, top } = art.getBoundingClientRect();
+  art.style.setProperty("--lens-x", (event.clientX - left) + "px");
+  art.style.setProperty("--lens-y", (event.clientY - top) + "px");
+}
+
 export default function ProjectDemo({ id, settings, fallback }) {
   const project = projects[id];
   const Example = examples[id];
-  const image = portfolioImage(settings?.src || fallback || project.avatar, settings);
+  const src = settings?.src || fallback || project.avatar;
+  const usePortrait = src && (src === project.avatar || src === fallback) &&
+    (settings?.positionY == null || settings.positionY === 50);
+  const image = portfolioImage(src, usePortrait ? {
+    ...settings,
+    fit: src === fallback ? "cover" : settings?.fit,
+    positionY: portraitY[id],
+  } : settings);
   return (
-    <section className="project-demo" aria-label={project.name + " local example"}>
-      <header>
-        {image && <div className="demo-avatar"><Image {...image} fill alt="" sizes="46px" /></div>}
+    <section className={`project-demo ${styles.panel}`} aria-label={project.name + " local example"}>
+      <header className={image ? styles.banner : undefined}>
+        {image && (
+          <div className={styles.art} aria-hidden="true" onPointerMove={moveLens}>
+            <Image {...image} fill alt="" sizes="(max-width: 800px) 65vw, 34vw" />
+          </div>
+        )}
         <strong>{project.name}</strong>
         <span>Local demo</span>
       </header>
