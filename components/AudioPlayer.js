@@ -7,7 +7,7 @@ import WobbleImage from "@/components/WobbleImage";
 
 const AUDIO_CDN_BASE="https://cdn.jsdelivr.net/gh/krishna3251/porfolio-test-33@main/public";
 const AUDIO_SRC=`${AUDIO_CDN_BASE}/song.mp3`;
-const ARTWORK_SRC=`${AUDIO_CDN_BASE}/neverness_showcase.png`;
+const ARTWORK_SRC = "/reveal/krishna.webp";
 
 export default function AudioPlayer() {
   const pathname = usePathname();
@@ -251,9 +251,9 @@ export default function AudioPlayer() {
         <WobbleImage className="absolute inset-0">
           <Image
             src={ARTWORK_SRC}
-            alt="Track Artwork"
+            alt=""
             fill
-            sizes="24px"
+            sizes="44px"
             quality={75}
             className="object-cover"
           />

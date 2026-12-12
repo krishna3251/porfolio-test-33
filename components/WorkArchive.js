@@ -43,7 +43,7 @@ export default function WorkArchive({ groups }) {
   }, [items]);
 
   const requestedCategory = searchParams.get("category");
-  const picks = selectArtworks(items, "PICKS");
+  const picks = useMemo(() => selectArtworks(items, "PICKS"), [items]);
   const active = (!requestedCategory || requestedCategory === "PICKS") && picks.length
     ? "PICKS"
     : counts[requestedCategory] && THUMBNAIL_CATEGORIES.includes(requestedCategory)
@@ -80,7 +80,7 @@ export default function WorkArchive({ groups }) {
         </p>
       </div>
 
-      {showCorridor && <ArchiveCorridor3D items={filtered} activeCategory={active} />}
+      {showCorridor && <ArchiveCorridor3D key={active} items={filtered} activeCategory={active} />}
       <div className="atlas-gallery-grid" key={active}>
         {filtered.map((item) => (
           <article key={item.id} className="atlas-work-card">
